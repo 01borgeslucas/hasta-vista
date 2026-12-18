@@ -717,8 +717,8 @@ TELAS.fontes = async () => {
   if (!HV.fontes) { app().innerHTML = `<div class="carregando">Carregando as fontes…</div>`; HV.fontes = await baixarJSON("data/fontes.json"); }
   const cont = new Map(); HV.lotes.forEach(o => cont.set(o.fonteDom, (cont.get(o.fonteDom) || 0) + 1));
   const fs = HV.fontes; let filtro = { q: "", tipo: "", status: "", uf: "", novo: false }, pg = 1;
-  const STATUS = { ativo: "Ativa", sem_lotes_agora: "Sem lotes agora", a_validar: "A validar" };
-  const TIPO = { leiloeiro: "Leiloeiro", plataforma: "Plataforma", banco: "Banco", governo: "Governo", tribunal: "Tribunal", outro: "Outro" };
+  const STATUS = { ativo: "Ativa", sem_lotes_agora: "Sem lotes agora", a_validar: "A validar", a_coletar: "A coletar", descoberta: "Descoberta de leiloeiros", referencia: "Só referência", bloqueada: "Bloqueada", erro: "Com erro", fora_do_ar: "Fora do ar" };
+  const TIPO = { leiloeiro: "Leiloeiro", plataforma: "Plataforma", banco: "Banco", governo: "Governo", tribunal: "Tribunal", outro: "Outro", agregador: "Agregador (concorrente)" };
   const desenhar = () => {
     const l = fs.filter(f => (!filtro.q || norm(f.dominio + " " + (f.nome || "") + " " + (f.leiloeiros || "")).includes(norm(filtro.q))) && (!filtro.tipo || f.tipo === filtro.tipo) && (!filtro.status || f.status === filtro.status) && (!filtro.uf || (f.ufs || "").includes(filtro.uf) || f.ufs === "BR") && (!filtro.novo || (/planilha/.test(f.origem || "") && !f.no_leilaoaqui && f.tipo === "leiloeiro")));
     const pags = Math.max(1, Math.ceil(l.length / 50)); pg = Math.min(pg, pags);
@@ -737,7 +737,15 @@ TELAS.fontes = async () => {
       <select id="ff-status" aria-label="Situação"><option value="">Todas as situações</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
       <select id="ff-uf" aria-label="UF"><option value="">Todas as UFs</option>${Object.keys(UF_NOMES).map(u => `<option>${u}</option>`).join("")}</select>
       <label class="troca" style="gap:10px">Só as novas<input type="checkbox" id="ff-novo"></label></div>
-    <div id="tab-fontes" class="scroll"></div></div>`;
+    <div id="tab-fontes" class="scroll"></div>
+    <section class="tribunais" id="tribunais"><h2>Leilões nos tribunais</h2>
+      <p class="mudo">Onde cada tribunal publica os seus leilões e como isso entra no Hasta Vista. A agenda do TJDFT (LeiloJus) e a consulta de leilões do Exe-PJe, usada pelos 24 TRTs, trazem os bens direto do tribunal. Nos demais, a página do tribunal lista os leiloeiros credenciados, e o robô acrescenta os sites deles às fontes.</p>
+      <div id="tab-trib" class="scroll"><div class="carregando">Carregando…</div></div></section></div>`;
+  baixarJSON("data/tribunais.json").then(ts => {
+    const COMO = { leilojus: "Agenda oficial, bem a bem", exe_pje: "Consulta de leilões do Exe-PJe (coletada no Brasil)", descoberta: "Lista de leiloeiros → sites viram fontes", generico: "Portal de leilões do tribunal" };
+    const RAMO = { trabalho: "Trabalho", estadual: "Estadual", federal: "Federal" };
+    $("#tab-trib").innerHTML = `<table class="tab stack"><thead><tr><th>Tribunal</th><th>Justiça</th><th>UF</th><th>Página de leilões</th><th>Como entra</th><th>Situação</th></tr></thead><tbody>${ts.map(t => `<tr><td><b>${esc(t.sigla)}</b><br><span class="mini mudo">${esc(t.nome)}</span></td><td>${esc(RAMO[t.ramo] || t.ramo)}</td><td>${esc(t.uf.replace(/ /g, ", "))}</td><td>${t.pagina_leiloes ? `<a href="${esc(t.pagina_leiloes)}" target="_blank" rel="noopener">${esc(t.pagina_leiloes.replace(/^https?:\/\//, "").slice(0, 48))}</a>` : `<span class="mudo">a localizar no site ${esc(t.site)}</span>`}${t.notas ? `<br><span class="mini mudo">${esc(t.notas.slice(0, 140))}</span>` : ""}</td><td>${esc(COMO[t.conector] || t.conector)}</td><td>${t.situacao === "verificado" ? "Verificada" : "A verificar"}</td></tr>`).join("")}</tbody></table>`;
+  }).catch(() => { $("#tab-trib").innerHTML = `<p class="mudo">Levantamento indisponível.</p>`; });
   $("#ff-q").oninput = e => { filtro.q = e.target.value; pg = 1; desenhar(); };
   for (const k of ["tipo", "status", "uf"]) $("#ff-" + k).onchange = e => { filtro[k] = e.target.value; pg = 1; desenhar(); };
   $("#ff-novo").onchange = e => { filtro.novo = e.target.checked; pg = 1; desenhar(); };

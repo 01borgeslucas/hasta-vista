@@ -126,6 +126,18 @@ def exportar_fontes(fontes: list[dict], destino: Path) -> None:
                 "no_leilaoimovel", "status", "plataforma", "requer_ip_br", "leiloeiros", "ultima_coleta", "lotes_coletados"]
     enxuto = [{k: f.get(k) for k in publicos} for f in fontes]
     (destino / "fontes.json").write_text(json.dumps(enxuto, ensure_ascii=False, separators=(",", ":")))
+    exportar_tribunais(destino)
+
+
+def exportar_tribunais(destino: Path) -> None:
+    """Levantamento dos tribunais (sources/tribunais.csv) para a página Fontes."""
+    import csv
+    arq = Path(__file__).resolve().parents[2] / "sources" / "tribunais.csv"
+    if arq.exists():
+        with open(arq, encoding="utf-8") as f:
+            linhas = [{k: r[k] for k in ("sigla", "nome", "ramo", "uf", "site", "pagina_leiloes", "conector", "situacao", "notas")}
+                      for r in csv.DictReader(f)]
+        (destino / "tribunais.json").write_text(json.dumps(linhas, ensure_ascii=False, separators=(",", ":")))
 
 
 def planilha_csv(lotes: list[Lote], arq: Path) -> None:
