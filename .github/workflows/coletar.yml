@@ -43,6 +43,13 @@ jobs:
           path: dados/conhecidos.json.gz
           key: estado-${{ github.run_id }}
           restore-keys: estado-
+      - name: Diagnóstico de acesso (Caixa e PJe aceitam os servidores do GitHub?)
+        if: matrix.parte == 1
+        continue-on-error: true
+        run: |
+          for u in https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_DF.csv https://pje.trt10.jus.br/exe-pje/consulta-publica/leilao-judicial https://leilojus.tjdft.jus.br/agenda; do
+            echo "$(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0' --max-time 30 "$u") $u"
+          done
       - name: Coletar (parte ${{ matrix.parte }} de 8)
         working-directory: collector
         env:
@@ -128,13 +135,23 @@ jobs:
           git add sources/registry.csv
           git diff --cached --quiet || git commit -m "Coleta $(date -u +%F): situação das fontes"
           git push || echo "sem permissão para enviar (ok)"
+      - name: Guardar os dados do site no ramo "dados" (um único commit, sem histórico)
+        run: |
+          mkdir -p /tmp/dados && cp -r web/data/. /tmp/dados/ && cp -r dados/parciais/*.saude.json /tmp/dados/ 2>/dev/null || true
+          cd /tmp/dados && git init -q && git checkout -q -b dados
+          git config user.name "hasta-vista-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -q -m "Dados da coleta de $(date -u +%F)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dados || echo "não deu para gravar o ramo dados"
       # Opção 1 (padrão): GitHub Pages
+      # (precisa do Pages ligado: Settings > Pages > Source: GitHub Actions)
       - if: ${{ !vars.USAR_CLOUDFLARE }}
+        id: pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
-      - if: ${{ !vars.USAR_CLOUDFLARE }}
+      - if: ${{ !vars.USAR_CLOUDFLARE && steps.pages.outcome == 'success' }}
         uses: actions/upload-pages-artifact@v3
         with: { path: web }
-      - if: ${{ !vars.USAR_CLOUDFLARE }}
+      - if: ${{ !vars.USAR_CLOUDFLARE && steps.pages.outcome == 'success' }}
         uses: actions/deploy-pages@v4
       # Opção 2: Cloudflare Pages (repositório privado sem custo)
       - if: ${{ vars.USAR_CLOUDFLARE }}
