@@ -1,0 +1,11 @@
+{
+  "conector": "generico",
+  "listagens": [
+    "https://www.grupolance.com.br/imoveis?per-page=48&sort=data_termino"
+  ],
+  "param_pagina": "imoveis",
+  "padrao_lote": "/imoveis/.+-\\d+$",
+  "max_paginas": 10,
+  "so_imoveis": true,
+  "nota": "lancejudicial.com.br redireciona para cá."
+}

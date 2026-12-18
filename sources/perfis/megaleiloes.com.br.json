@@ -1,0 +1,11 @@
+{
+  "conector": "generico",
+  "listagens": [
+    "https://www.megaleiloes.com.br/imoveis"
+  ],
+  "param_pagina": "pagina",
+  "padrao_lote": "/imoveis/[^/]+/[a-z]{2}/[^/]+/.+-[xj]\\d+$",
+  "max_paginas": 20,
+  "so_imoveis": true,
+  "nota": "48 lotes por página; 'Exibindo 1 - 48 de 484 itens'."
+}

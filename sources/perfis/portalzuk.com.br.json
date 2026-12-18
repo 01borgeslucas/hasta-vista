@@ -1,0 +1,11 @@
+{
+  "conector": "generico",
+  "listagens": [
+    "https://www.portalzuk.com.br/leilao-de-imoveis"
+  ],
+  "renderizar": true,
+  "padrao_lote": "/imovel/[a-z]{2}/",
+  "max_paginas": 1,
+  "so_imoveis": true,
+  "nota": "771 resultados com botão 'Carregar mais' (JavaScript). A próxima melhoria é ler a API desse botão."
+}

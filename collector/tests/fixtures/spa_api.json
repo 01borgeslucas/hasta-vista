@@ -1,0 +1,10 @@
+{"content": [
+ {"id": 101, "titulo": "Apartamento 2 quartos no Centro", "categoria": {"nome": "Imóveis Residenciais"},
+  "valorLanceMinimo": 150000, "valorAvaliacao": 250000, "dataLeilao": "2027-01-20T14:00:00",
+  "endereco": {"cidade": "Curitiba", "uf": "PR", "bairro": "Centro", "logradouro": "Rua XV de Novembro, 100"},
+  "fotos": [{"url": "/img/101.jpg"}], "areaPrivativa": "68,5 m²"},
+ {"id": 102, "titulo": "Fiat Uno 2012", "categoria": {"nome": "Veículos"}, "valorLanceMinimo": 9000,
+  "dataLeilao": "2027-01-20T14:00:00", "endereco": {"cidade": "Curitiba", "uf": "PR"}},
+ {"id": 103, "titulo": "Terreno 360 m² - Londrina/PR", "categoria": {"nome": "Imóveis"}, "valorLanceMinimo": "R$ 80.000,00",
+  "dataLeilao": "20/01/2027 15:00"}
+], "totalElements": 3, "number": 0}

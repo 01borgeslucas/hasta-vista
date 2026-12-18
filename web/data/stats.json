@@ -1,0 +1,60 @@
+{
+ "gerado_em": "2026-12-18T18:18-03:00",
+ "lotes": 149,
+ "fontes_com_lotes": 8,
+ "fontes_monitoradas": 1079,
+ "cidades": 93,
+ "ufs": 22,
+ "desconto_mediano": 0.2289,
+ "por_uf": {
+  "RJ": 15,
+  "SP": 45,
+  "MS": 1,
+  "MG": 14,
+  "RS": 2,
+  "RN": 2,
+  "PR": 6,
+  "PE": 3,
+  "GO": 16,
+  "PB": 1,
+  "TO": 3,
+  "SC": 2,
+  "BA": 6,
+  "AM": 5,
+  "MT": 8,
+  "CE": 3,
+  "RO": 2,
+  "PA": 1,
+  "AL": 1,
+  "PI": 1,
+  "MA": 1,
+  "DF": 11
+ },
+ "por_tipo": {
+  "Apartamento": 47,
+  "Casa": 54,
+  "Comercial": 10,
+  "Terreno": 17,
+  "Rural": 12,
+  "Galpão": 3,
+  "Gleba": 1,
+  "Outros": 3,
+  "Prédio": 2
+ },
+ "por_modalidade": {
+  "Extrajudicial": 84,
+  "Judicial": 34,
+  "Não informada": 30,
+  "Venda direta": 1
+ },
+ "por_fonte": {
+  "megaleiloes.com.br": 48,
+  "portalzuk.com.br": 25,
+  "biasileiloes.com.br": 10,
+  "frazaoleiloes.com.br": 11,
+  "grupolance.com.br": 20,
+  "leiloesjudiciais.com.br": 19,
+  "superbid.net": 1,
+  "leilojus.tjdft.jus.br": 15
+ }
+}

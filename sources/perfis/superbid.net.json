@@ -1,0 +1,6 @@
+{
+  "conector": "superbid",
+  "portal_id": 2,
+  "url_lote": "https://www.superbid.net/oferta/{id}",
+  "nota": "API pública offer-query.superbid.net (867 imóveis abertos em 18/12/2026)."
+}

@@ -1,0 +1,6 @@
+{
+  "conector": "caixa",
+  "intervalo": 2.5,
+  "tempo_max_s": 5400,
+  "nota": "Listas CSV por UF; detalhe só dos imóveis novos. Exige IP brasileiro."
+}

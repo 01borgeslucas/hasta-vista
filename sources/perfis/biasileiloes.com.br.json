@@ -1,0 +1,5 @@
+{
+  "conector": "generico",
+  "padrao_lote": "/lotes/\\d+/",
+  "so_imoveis": false
+}

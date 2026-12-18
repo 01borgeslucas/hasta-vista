@@ -1,0 +1,6 @@
+
+ Lista de Imóveis da Caixa
+N° do imóvel;UF;Cidade;Bairro;Endereço;Preço;Valor de avaliação;Desconto;Financiamento;Descrição;Modalidade de venda;Link de acesso
+8444407753975;BA;FEIRA DE SANTANA;CAMPO LIMPO;RUA A-2, N. 29, AREA 01, QD C;76.022,00;165.000,00;53,93;Não;Casa, 0.00 de área total, 56.91 de área privativa, 105.00 de área do terreno, 2 qto(s), WC, 1 sala(s), cozinha.;Venda Online;https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8444407753975
+8787713934712;AM;MANAUS;LAGO AZUL;AVENIDA DAS TORRES, N. 8292, Apto AP 30, BL 2;103.111,00;174.000,00;40,74;Sim;Apartamento, 42.00 de área total, 42.00 de área privativa, 0.00 de área do terreno, 2 qto(s), WC, 1 sala(s), cozinha.;Venda Direta Online;https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=8787713934712
+1444402682435;SP;SAO PAULO;CHACARA INGLESA;RUA GUIRATINGA, N. 1078, Apto 11;242.193,00;380.021,00;36,27;Sim;Apartamento, 101.00 de área total, 53.45 de área privativa, 0.00 de área do terreno, 2 qto(s), 1 vaga(s) na garagem, WC, sala, cozinha.;Leilão SFI - Edital Único;https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=1444402682435

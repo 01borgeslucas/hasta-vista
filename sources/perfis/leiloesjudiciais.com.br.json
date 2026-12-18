@@ -1,0 +1,11 @@
+{
+  "conector": "generico",
+  "listagens": [
+    "https://www.leiloesjudiciais.com.br/imoveis"
+  ],
+  "param_pagina": "pagina",
+  "padrao_lote": "/lote/\\d+/\\d+",
+  "max_paginas": 30,
+  "so_imoveis": true,
+  "nota": "Plataforma usada por vários leiloeiros; 1.007 lotes em 24 páginas de 42."
+}

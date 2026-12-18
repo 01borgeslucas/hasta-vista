@@ -1,0 +1,132 @@
+{
+ "total": 867,
+ "offers": [
+  {
+   "id": 4967184,
+   "lotNumber": 41,
+   "endDate": "2026-12-30 17:00:00",
+   "price": 110160,
+   "totalBids": 0,
+   "offerStatus": {
+    "available": true,
+    "closed": false,
+    "sold": false
+   },
+   "store": {
+    "id": 16540,
+    "name": "COLLIERS"
+   },
+   "offerDetail": {
+    "reservedPrice": 110160,
+    "referenceValue": 110160
+   },
+   "auction": {
+    "id": 791185,
+    "desc": "Eternit",
+    "modalityDesc": "Tomada de preço",
+    "judicialPraca": null,
+    "judicialPracaDescription": "Praça Única",
+    "judicialControlNumber": null,
+    "auctioneer": null,
+    "subMarketplaces": [
+     {
+      "subMarketplaceId": 1,
+      "subMarketplaceDesc": "Corporativo"
+     }
+    ]
+   },
+   "groupOffer": {
+    "acceptProposal": true,
+    "commissionPercent": 5
+   },
+   "product": {
+    "productId": 3733636,
+    "shortDesc": "Terreno Urbano com 523,00m² no Condomínio Vila SAMA em Minaçu/GO",
+    "attachments": [
+     {
+      "originalFileName": "Q06L16.pdf",
+      "link": "https://s.superbid.net/attachment/c3/9c/c39c5836-f31d-4bc4-b367-aa2b96193a9c.pdf"
+     },
+     {
+      "originalFileName": "planta.pdf",
+      "link": "https://s.superbid.net/attachment/2a/83/2a835909-45ad-407c-aad9-1b472b88c21d.pdf"
+     }
+    ],
+    "galleryJson": [
+     {
+      "link": "https://ms.sbwebservices.net/photos/6e52702d-9416-4637-aa00-b4617b6e510a.jpg"
+     },
+     {
+      "link": "https://ms.sbwebservices.net/photos/79a393dd-19c4-49b9-a599-615c3753829f.jpg"
+     }
+    ],
+    "detailedDescription": "<span>EXCELENTE OPORTUNIDADE DE TERRENO URBANO EM MINAÇU / GO<br>Lote para construção urbana com 523,00 m² localizado no Condomínio Vila SAMA, em Minaçu/GO.<br>Localização<br> Endereço: Rua Cerejeira, Lote 16, Quadra 06, Loteamento Condomínio Vila SAMA <br> Cidade/UF: Minaçu / GO <br>Status Documental: Imóvel com Matrícula de Inteiro Teor (Matrícula nº 6.780 do Registro de Imóveis de Minaçu/GO).</span>",
+    "template": {
+     "groups": [
+      {
+       "id": "caracteristicasdoimovel",
+       "properties": [
+        {
+         "id": "areatotal",
+         "title": "Área Total",
+         "value": "523"
+        },
+        {
+         "id": "areadoterreno",
+         "title": "Área do Terreno",
+         "value": "523"
+        },
+        {
+         "id": "endereco",
+         "title": "Endereço",
+         "value": "Rua Cerejeira, Quadra 6, Lote 16"
+        },
+        {
+         "id": "situacao",
+         "title": "Situação",
+         "value": "desocupado"
+        }
+       ]
+      },
+      {
+       "id": "documentos",
+       "properties": [
+        {
+         "id": "matricula",
+         "title": "Número da Matrícula",
+         "value": "6780"
+        }
+       ]
+      }
+     ]
+    },
+    "subCategory": {
+     "description": "Terrenos Urbanos",
+     "category": {
+      "description": "Terrenos e Lotes"
+     }
+    },
+    "location": {
+     "displayOnMap": false,
+     "city": "Minaçu - GO",
+     "state": "Goiás",
+     "locationGeo": {
+      "lat": -13.532787,
+      "lon": -48.219554
+     }
+    },
+    "productType": {
+     "id": 13,
+     "description": "Imóveis"
+    }
+   },
+   "seller": {
+    "name": "Colliers International do Brasil Consultoria Ltda"
+   },
+   "commercialCondition": {
+    "maxInstallments": null
+   },
+   "installmentPaymentTerms": {}
+  }
+ ]
+}

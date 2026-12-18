@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.cache/
+collector/.cache/
+dados/
+.pytest_cache/
+web/data/hasta-vista-imoveis.csv
+# A planilha tem telefones e e-mails dos leiloeiros: não suba para um repositório público.
+sources/planilha/

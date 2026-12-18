@@ -1,0 +1,145 @@
+# Coleta diária de todas as fontes e publicação do site.
+# Modo A (repositório público, minutos do GitHub grátis): 8 partes em paralelo nos servidores do
+#   GitHub + o "runner brasil" só para a Caixa (variável TEM_RUNNER_BRASIL=true).
+# Modo B (repositório privado, sem custo): tudo no runner brasil (variáveis TEM_RUNNER_BRASIL=true e
+#   COLETA_NO_BRASIL=true). Os servidores do GitHub só consolidam e publicam (poucos minutos).
+# Depois: consolida, publica o site (GitHub Pages ou Cloudflare Pages) e guarda o estado.
+name: Coleta diária
+
+on:
+  schedule:
+    - cron: "17 9 * * *"     # 06h17 em Brasília, todo dia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    if: vars.COLETA_NO_BRASIL != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: collector/requirements.txt }
+      - name: Instalar
+        run: |
+          pip install -r collector/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Recuperar o que já conhecemos (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/conhecidos.json.gz
+          key: estado-${{ github.run_id }}
+          restore-keys: estado-
+      - name: Coletar (parte ${{ matrix.parte }} de 8)
+        working-directory: collector
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          HV_LIMITE_IA: "150"
+        run: python -m hasta coletar --sem-br --shard ${{ matrix.parte }}/8 --trabalhadores 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.parte }}
+          path: dados/parciais/
+          retention-days: 3
+
+  brasil:
+    # Rode num computador ou servidor no Brasil com o runner do GitHub (rótulo "brasil").
+    # Ative criando a variável de repositório TEM_RUNNER_BRASIL = true (ver README).
+    if: vars.TEM_RUNNER_BRASIL == 'true'
+    runs-on: [self-hosted, brasil]
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar
+        run: |
+          python3 -m pip install -r collector/requirements.txt
+          python3 -m playwright install chromium
+      - name: Recuperar o que já conhecemos (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: dados/conhecidos.json.gz
+          key: estado-${{ github.run_id }}
+          restore-keys: estado-
+      - name: Coletar no Brasil (Caixa; ou todas as fontes no modo B)
+        working-directory: collector
+        env:
+          HV_PROXY_BR: ${{ secrets.HV_PROXY_BR }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: >-
+          ${{ vars.COLETA_NO_BRASIL == 'true'
+              && 'python3 -m hasta coletar --rotulo brasil --trabalhadores 24'
+              || 'python3 -m hasta coletar --so-br --rotulo brasil' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-brasil
+          path: dados/parciais/
+          retention-days: 3
+
+  publicar:
+    needs: [coletar, brasil]
+    if: always() && (needs.coletar.result == 'success' || needs.brasil.result == 'success')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: collector/requirements.txt }
+      - run: pip install -r collector/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: dados/parciais
+          merge-multiple: true
+      - name: Recuperar estado (datas de inclusão e histórico de valores)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dados/estado.json.gz
+            dados/conhecidos.json.gz
+          key: estado-${{ github.run_id }}
+          restore-keys: estado-
+      - name: Consolidar
+        working-directory: collector
+        run: python -m hasta consolidar
+      - name: Guardar estado
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dados/estado.json.gz
+            dados/conhecidos.json.gz
+          key: estado-${{ github.run_id }}
+      - name: Salvar situação das fontes no repositório
+        run: |
+          git config user.name "hasta-vista-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add sources/registry.csv
+          git diff --cached --quiet || git commit -m "Coleta $(date -u +%F): situação das fontes"
+          git push || echo "sem permissão para enviar (ok)"
+      # Opção 1 (padrão): GitHub Pages
+      - if: ${{ !vars.USAR_CLOUDFLARE }}
+        uses: actions/configure-pages@v5
+      - if: ${{ !vars.USAR_CLOUDFLARE }}
+        uses: actions/upload-pages-artifact@v3
+        with: { path: web }
+      - if: ${{ !vars.USAR_CLOUDFLARE }}
+        uses: actions/deploy-pages@v4
+      # Opção 2: Cloudflare Pages (repositório privado sem custo)
+      - if: ${{ vars.USAR_CLOUDFLARE }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web --project-name=hasta-vista

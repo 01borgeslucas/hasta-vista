@@ -1,0 +1,18 @@
+# Leiloeiros parceiros e plataformas citados pelo Leilão Imóvel (leilaoimovel.com.br/leiloeiros-parceiros e rodapé), 18/12/2026.
+# Formato: dominio|nome
+akimotoleiloes.com.br|Akimoto Leilões
+alessandroteixeiraleiloes.com.br|Alessandro Teixeira Leilões
+alessandraleiloes.com.br|Alessandra Leilões
+alfaleiloes.com|Alfa Leilões
+alvaroleiloes.com.br|Álvaro Leilões
+apiceleiloes.com.br|Ápice Leilões
+biasileiloes.com.br|Biasi Leilões
+brunoleiloes.com.br|Bruno Leilões
+calilleiloes.com.br|Calil Leilões
+capitalvalorleiloes.com.br|Capital Valor Leilões
+leiloesjudiciais.com.br|Leilões Judiciais (plataforma, Maringá-PR)
+pestanaleiloes.com.br|Pestana Leilões
+trileiloes.com.br|TriLeilões
+satoleiloes.com.br|Sato Leilões
+# Citados só pelo nome no rodapé (domínio ainda não confirmado; o coletor confirma pela busca):
+# Leilão Prático | Rodolfo Schontag | Joyce Ribeiro Leilões

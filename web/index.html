@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasta Vista – leilões de imóveis</title>
+<meta name="claude:search" content="Hasta Vista é um buscador de leilões de imóveis de todo o Brasil que reúne Caixa, bancos, governo, tribunais e centenas de leiloeiros oficiais numa só lista. A pessoa filtra por cidade, tipo, preço, desconto, modalidade e forma de pagamento, vê os lotes em cartões ou no mapa e calcula o custo total da arrematação. Visual editorial com títulos serifados, fundo claro e verde profundo, parecido com um portal imobiliário ou agregador de leilões.">
+<meta name="description" content="Todos os leilões de imóveis do Brasil num só lugar: Caixa, bancos, governo, tribunais e leiloeiros oficiais, com filtros, mapa e custo total da compra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="telas.css">
+</head>
+<body>
+<div id="aviso" class="aviso-amostra" hidden></div>
+<header class="topo">
+  <div class="envolve">
+    <a class="marca" href="#inicio" aria-label="Hasta Vista, página inicial">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="var(--verde)"/><g fill="var(--no-verde)"><rect x="12.2" y="8.2" width="11" height="6.2" rx="1.6" transform="rotate(-38 17.7 11.3)"/><rect x="15.6" y="13.4" width="2.6" height="11.5" rx="1.2" transform="rotate(-38 16.9 19.1)"/><rect x="9" y="25" width="11" height="2.4" rx="1.2"/></g></svg>
+      <span><b>hasta</b> <span>vista</span></span>
+    </a>
+    <button id="menu-btn" class="botao claro fino" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#imoveis">Imóveis</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#fontes">Fontes</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#leiloeiros">Para leiloeiros</a>
+      <a href="#favoritos">Favoritos <span class="contagem" id="n-favs">0</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"><div class="carregando"><p>Carregando os leilões…</p><div class="barra-prog"><i id="prog"></i></div><p class="mini" id="prog-txt"></p></div></main>
+
+<footer class="rodape">
+  <div class="envolve colunas">
+    <div>
+      <a class="marca" href="#inicio"><span><b>hasta</b> <span>vista</span></span></a>
+      <p style="margin-top:10px">Agregamos leilões de imóveis publicados por leiloeiros oficiais, bancos, órgãos públicos e tribunais. Não somos leiloeiro: o lance é sempre dado no site de quem conduz a venda, e o edital de lá é o que vale.</p>
+    </div>
+    <div><h4>Encontrar</h4><a href="#imoveis">Buscar imóveis</a><a href="#mapa">Mapa</a><a href="#favoritos">Favoritos e buscas salvas</a><a href="#fontes">Fontes monitoradas</a></div>
+    <div><h4>Analisar</h4><a href="#calculadora">Calculadora de custo total</a><a href="#sobre">Como funciona a coleta</a></div>
+    <div><h4>Para leiloeiros</h4><a href="#leiloeiros">Envie seus lotes</a><a href="#leiloeiros">Formato do arquivo (feed)</a></div>
+  </div>
+  <div class="envolve" style="margin-top:28px" id="rodape-dados"></div>
+</footer>
+
+<script src="mapa-br.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
