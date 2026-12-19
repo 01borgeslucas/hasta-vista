@@ -251,5 +251,6 @@
   "so_imoveis": true,
   "tempo_max_s": 2400,
   "intervalo": 1.2,
-  "nota": "O robots.txt proíbe ?pagina=; cada página mostra até 42 lotes. Por isso lemos a página 1 de cada UF e de cada UF × subcategoria (/imoveis/sp/casas), o que o robots permite. O site também tem sitemap (/sitemap/lotes.xml) e um MCP público (search_leiloes, até 10 resultados)."
+  "nota": "O robots.txt proíbe ?pagina=; cada página mostra até 42 lotes. Por isso lemos a página 1 de cada UF e de cada UF × subcategoria (/imoveis/sp/casas), o que o robots permite. O site também tem sitemap (/sitemap/lotes.xml) e um MCP público (search_leiloes, até 10 resultados).",
+  "max_detalhes": 400
 }

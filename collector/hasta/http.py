@@ -146,35 +146,54 @@ class Http:
         return self.capturar(url, esperar_ms=esperar_ms)["html"]
 
     def capturar(self, url: str, esperar_ms: int = 3000, clicar: str | None = None, rolar: int = 0,
-                 max_json: int = 60) -> dict:
+                 max_json: int = 60, clicar_vezes: int = 1) -> dict:
         """Abre a página no navegador e devolve o HTML final e as respostas JSON que a página
         recebeu (as APIs que sites em JavaScript usam por trás). `clicar` é uma expressão regular
         com o nome de um botão a clicar (ex.: "pesquisar|buscar"); `rolar` rola a página N vezes."""
-        arq = self._arq_cache(url, f"#cap|{clicar}|{rolar}")
+        arq = self._arq_cache(url, f"#cap|{clicar}|{rolar}|{clicar_vezes}")
         if (c := self._do_cache(arq)) is not None:
             return {"url": url, "html": c["corpo"], "jsons": c.get("jsons", [])}
         if not self.permitido(url):
             raise Bloqueado(f"robots.txt não permite {url}")
         import re as _re
         with _NAVEGADORES:
-            return self._capturar(url, arq, esperar_ms, clicar, rolar, max_json, _re)
+            return self._capturar(url, arq, esperar_ms, clicar, rolar, max_json, _re, clicar_vezes)
 
-    def _capturar(self, url, arq, esperar_ms, clicar, rolar, max_json, _re) -> dict:
+    def _capturar(self, url, arq, esperar_ms, clicar, rolar, max_json, _re, clicar_vezes=1) -> dict:
         nav = self._abrir_navegador()
         self._esperar(urlparse(url).netloc)
         pg = nav.new_page(user_agent=UA, locale="pt-BR")
         respostas = []
         pg.on("response", lambda r: respostas.append(r) if r.request.resource_type in ("xhr", "fetch") else None)
+        casa = urlparse(url).netloc
+
+        def _rota(route):
+            # O navegador também respeita o robots.txt do site: chamadas do próprio site a caminhos
+            # proibidos (ex.: /ajax-lote*) são canceladas.
+            alvo = route.request.url
+            if urlparse(alvo).netloc == casa and not self.permitido(alvo):
+                return route.abort()
+            return route.continue_()
+
+        pg.route("**/*", _rota)
         try:
             resp = pg.goto(url, wait_until="domcontentloaded", timeout=self.timeout * 1000)
             if resp is not None and resp.status in (401, 403, 429):
                 raise Bloqueado(f"{resp.status} em {url}")
             pg.wait_for_timeout(esperar_ms)
             if clicar:
-                botao = pg.get_by_role("button", name=_re.compile(clicar, _re.I))
-                if botao.count():
-                    botao.first.click()
-                    pg.wait_for_timeout(esperar_ms)
+                for _ in range(max(1, clicar_vezes)):
+                    try:
+                        pg.keyboard.press("Escape")  # fecha avisos/modais que cobrem a página
+                        alvo = pg.get_by_role("button", name=_re.compile(clicar, _re.I))
+                        if not alvo.count():
+                            alvo = pg.get_by_text(_re.compile(clicar, _re.I))
+                        if not alvo.count():
+                            break
+                        alvo.first.click(force=True, timeout=5000)
+                        pg.wait_for_timeout(min(esperar_ms, 3000))
+                    except Exception:  # noqa: BLE001 - botão sumiu ou não clicável: segue com o que já carregou
+                        break
             for _ in range(rolar):
                 pg.mouse.wheel(0, 5000)
                 pg.wait_for_timeout(900)

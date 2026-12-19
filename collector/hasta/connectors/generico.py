@@ -86,7 +86,7 @@ class Generico(Conector):
     def coletar(self) -> Iterator[Lote]:
         max_pag = self.perfil.get("max_paginas", self.opcoes.get("max_paginas", 25))
         conhecidos = self.opcoes.get("conhecidos", set())  # URLs já completas em execuções anteriores
-        max_det = self.opcoes.get("max_detalhes", 150)
+        max_det = self.perfil.get("max_detalhes", self.opcoes.get("max_detalhes", 150))
         detalhados, vistos = 0, set()
         self.listagens_cache = self.listagens()
         for lista in self.listagens_cache:

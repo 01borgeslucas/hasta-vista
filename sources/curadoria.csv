@@ -1,6 +1,6 @@
 dominio,nome,tipo,ufs,url_inicial,requer_ip_br,conector,notas
 venda-imoveis.caixa.gov.br,Caixa Econômica Federal,banco,BR,https://venda-imoveis.caixa.gov.br/sistema/download-lista.asp,sim,caixa,"Listas CSV por UF (Lista_imoveis_UF.csv) + página de detalhe. Bloqueia IP fora do Brasil (WAF Azion, 403)."
-comprei.pgfn.gov.br,PGFN – Comprei (venda direta de bens da União),governo,BR,https://www.comprei.pgfn.gov.br/,nao,generico,Venda direta de imóveis penhorados/adjudicados pela Fazenda Nacional.
+comprei.pgfn.gov.br,PGFN – Comprei (venda direta de bens da União),governo,BR,https://comprei.pgfn.gov.br/,sim,spa_json,Venda direta de imóveis da Fazenda Nacional (569 lotes no Leilão Aqui). Não respondeu a acessos de fora do Brasil: roda na máquina brasileira.
 imoveis.vendasgov.serpro.gov.br,SPU – VendasGov Imóveis (imóveis da União e do INSS),governo,BR,https://imoveis.vendasgov.serpro.gov.br/,nao,generico,Leilões eletrônicos da Secretaria do Patrimônio da União.
 seuimovelbb.com.br,Banco do Brasil – Seu Imóvel BB,banco,BR,https://www.seuimovelbb.com.br/,nao,generico,Vitrine oficial do BB operada pela Resale; leva ao parceiro que conduz a venda.
 banco.bradesco,Bradesco – Vitrine de leilões,banco,BR,https://banco.bradesco/leiloes,nao,generico,Vitrine oficial; cada imóvel leva ao site do leiloeiro.

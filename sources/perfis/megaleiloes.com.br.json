@@ -7,5 +7,7 @@
   "padrao_lote": "/imoveis/[^/]+/[a-z]{2}/[^/]+/.+-[xj]\\d+$",
   "max_paginas": 20,
   "so_imoveis": true,
-  "nota": "48 lotes por página; 'Exibindo 1 - 48 de 484 itens'."
+  "nota": "48 lotes por página; os links do lote vêm com parâmetros utm_ (removidos antes de comparar).",
+  "max_detalhes": 520,
+  "tempo_max_s": 2400
 }

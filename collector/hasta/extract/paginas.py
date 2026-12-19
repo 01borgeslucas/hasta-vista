@@ -30,10 +30,23 @@ def formato(url: str) -> str:
     return p.netloc + caminho
 
 
+_RASTREIO = re.compile(r"^(utm_\w+|fbclid|gclid|gad_source|mc_\w+|ref|origem)$", re.I)
+
+
+def limpar_url(u: str) -> str:
+    """Tira âncora e parâmetros de rastreamento (utm_*, fbclid…), que mudam o link sem mudar o lote."""
+    u = u.split("#")[0]
+    if "?" not in u:
+        return u
+    base_, q = u.split("?", 1)
+    resto = [p for p in q.split("&") if p and not _RASTREIO.match(p.split("=", 1)[0])]
+    return base_ + ("?" + "&".join(resto) if resto else "")
+
+
 def links_de_lotes(doc: BeautifulSoup, base: str, minimo: int = 3) -> list[str]:
     hrefs = []
     for a in doc.find_all("a", href=True):
-        u = urljoin(base, a["href"].strip())
+        u = limpar_url(urljoin(base, a["href"].strip()))
         if urlparse(u).netloc.replace("www.", "") != urlparse(base).netloc.replace("www.", ""):
             continue
         if _NAO_LOTE.search(u) or _PAGINACAO.search(u):
@@ -60,7 +73,7 @@ def links_por_padrao(doc: BeautifulSoup, base: str, padrao: str) -> list[str]:
     rx = re.compile(padrao)
     out = []
     for a in doc.find_all("a", href=True):
-        u = urljoin(base, a["href"].strip()).split("#")[0]
+        u = limpar_url(urljoin(base, a["href"].strip()))
         if rx.search(u) and u not in out:
             out.append(u)
     return out
@@ -71,12 +84,12 @@ def cartoes(doc: BeautifulSoup, base: str, lotes: list[str]) -> dict[str, Tag]:
     alvo = set(lotes)
     por_url: dict[str, Tag] = {}
     for a in doc.find_all("a", href=True):
-        u = urljoin(base, a["href"].strip()).split("#")[0]
+        u = limpar_url(urljoin(base, a["href"].strip()))
         if u not in alvo or u in por_url:
             continue
         no = a
         while no.parent is not None and isinstance(no.parent, Tag) and no.parent.name not in ("body", "html"):
-            urls_no_pai = {urljoin(base, x["href"]).split("#")[0] for x in no.parent.find_all("a", href=True)} & alvo
+            urls_no_pai = {limpar_url(urljoin(base, x["href"])) for x in no.parent.find_all("a", href=True)} & alvo
             if len(urls_no_pai) > 1:
                 break
             no = no.parent
