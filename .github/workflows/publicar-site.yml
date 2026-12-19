@@ -22,8 +22,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Dados da última coleta
         run: |
-          git fetch --depth 1 origin dados && git --work-tree=/tmp/dados checkout FETCH_HEAD -- . 2>/dev/null || mkdir -p /tmp/dados
-          for f in lotes.json stats.json hasta-vista-imoveis.csv; do [ -f "/tmp/dados/$f" ] && cp "/tmp/dados/$f" web/data/ || true; done
+          mkdir -p /tmp/dados
+          git fetch --depth 1 origin dados
+          git --work-tree=/tmp/dados checkout FETCH_HEAD -- .
+          # sem os dados da coleta, não publica (evita ir ao ar com a amostra do repositório)
+          test -s /tmp/dados/lotes.json
+          cp /tmp/dados/lotes.json /tmp/dados/stats.json web/data/
+          [ -f /tmp/dados/hasta-vista-imoveis.csv ] && cp /tmp/dados/hasta-vista-imoveis.csv web/data/ || true
           ls -la web/data
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
