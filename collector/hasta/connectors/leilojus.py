@@ -128,6 +128,8 @@ class LeiloJus(Conector):
         maximo = int(self.perfil.get("max_paginas", 40))
         sem_futuro = 0
         for pagina in range(1, maximo + 1):
+            if self.tempo_esgotado():
+                break
             url = AGENDA.format(filtro="", pagina=pagina)
             cap = self.http.capturar(url, esperar_ms=int(self.perfil.get("esperar_ms", 3500)))
             cartoes = ler_agenda(cap["html"])

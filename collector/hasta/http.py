@@ -169,7 +169,9 @@ class Http:
         self._esperar(urlparse(url).netloc)
         pg = nav.new_page(user_agent=UA, locale="pt-BR")
         respostas = []
-        pg.on("response", lambda r: respostas.append(r) if r.request.resource_type in ("xhr", "fetch") else None)
+        # Só pedidos já terminados: ler o corpo de uma conexão que fica aberta (long polling do
+        # Firebase, chats, SSE) travaria a coleta para sempre.
+        pg.on("requestfinished", lambda q: respostas.append(q) if q.resource_type in ("xhr", "fetch") else None)
         casa = urlparse(url).netloc
 
         def _rota(route):
@@ -204,11 +206,12 @@ class Http:
                 pg.wait_for_timeout(900)
             html = pg.content()
             jsons = []
-            for r in respostas:
+            for q in respostas:
                 if len(jsons) >= max_json:
                     break
                 try:
-                    if "json" in (r.headers.get("content-type") or "") and r.status < 400:
+                    r = q.response()
+                    if r is not None and "json" in (r.headers.get("content-type") or "") and r.status < 400:
                         jsons.append({"url": r.url, "dados": r.json()})
                 except Exception:  # noqa: BLE001 - corpo indisponível ou não é JSON válido
                     continue

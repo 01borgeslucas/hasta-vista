@@ -43,6 +43,7 @@ def coletar_fonte(fonte: dict, opcoes: dict) -> tuple[list[Lote], dict]:
     con = cls(http, fonte, p, **opcoes)
     ini, lotes, erro = time.monotonic(), [], None
     limite_s = p.get("tempo_max_s", opcoes.get("tempo_max_s", 600))
+    con.prazo = ini + limite_s  # os conectores consultam isto antes de cada página
     try:
         for l in con.coletar():
             lotes.append(l)

@@ -178,6 +178,8 @@ class SpaJson(Conector):
     def _de_api(self, modelo: str) -> Iterator[Lote]:
         vistos = set()
         for pagina in range(int(self.perfil.get("pagina_inicial", 1)), int(self.perfil.get("max_paginas", 60)) + 1):
+            if self.tempo_esgotado():
+                break
             dados = self.http.get(modelo.format(pagina=pagina), json_=True)
             novos = 0
             for lista in achar_listas(dados):
@@ -197,6 +199,8 @@ class SpaJson(Conector):
         urls = self.perfil.get("listagens") or [self.fonte.get("url_inicial") or f"https://{self.dominio}/"]
         vistos, apis = set(), []
         for url in urls:
+            if self.tempo_esgotado():
+                break
             cap = self.http.capturar(url, esperar_ms=int(self.perfil.get("esperar_ms", 4500)),
                                      clicar=self.perfil.get("clicar"), rolar=int(self.perfil.get("rolar", 0)))
             for j in cap["jsons"]:

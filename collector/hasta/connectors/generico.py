@@ -92,6 +92,9 @@ class Generico(Conector):
         for lista in self.listagens_cache:
             fila, feitas = [lista], set()
             while fila and len(feitas) < max_pag:
+                if self.tempo_esgotado():
+                    self.avisar("tempo máximo da fonte atingido")
+                    return
                 url = fila.pop(0)
                 if url in feitas:
                     continue
@@ -145,7 +148,8 @@ class Generico(Conector):
                     novos += 1
                     l = self.de_cartao(u, cartoes.get(u))
                     incompleto = not (l.cidade and l.pracas and any(p.valor for p in l.pracas))
-                    if (u not in conhecidos or incompleto) and detalhados < max_det and self.perfil.get("detalhar", True):
+                    if (u not in conhecidos or incompleto) and detalhados < max_det and self.perfil.get("detalhar", True) \
+                            and not self.tempo_esgotado():
                         detalhados += 1
                         try:
                             self.completar(l)

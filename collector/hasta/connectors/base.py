@@ -22,6 +22,11 @@ class Conector:
         self.perfil = perfil or {}
         self.opcoes = opcoes
         self.avisos: list[str] = []
+        self.prazo: float | None = None  # relógio (time.monotonic) em que a coleta desta fonte deve parar
+
+    def tempo_esgotado(self) -> bool:
+        import time
+        return self.prazo is not None and time.monotonic() > self.prazo
 
     def coletar(self) -> Iterator[Lote]:  # pragma: no cover - interface
         raise NotImplementedError
