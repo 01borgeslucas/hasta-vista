@@ -88,7 +88,8 @@ class Generico(Conector):
         conhecidos = self.opcoes.get("conhecidos", set())  # URLs já completas em execuções anteriores
         max_det = self.opcoes.get("max_detalhes", 150)
         detalhados, vistos = 0, set()
-        for lista in self.listagens():
+        self.listagens_cache = self.listagens()
+        for lista in self.listagens_cache:
             fila, feitas = [lista], set()
             while fila and len(feitas) < max_pag:
                 url = fila.pop(0)
@@ -99,7 +100,9 @@ class Generico(Conector):
                     html = self._html(url)
                 except Bloqueado as e:
                     self.avisar(f"bloqueado: {e}")
-                    return
+                    if url == lista and len(feitas) == 1 and lista == self.listagens_cache[0]:
+                        return  # a primeira página do site está bloqueada: desiste da fonte
+                    break       # página seguinte proibida (ex.: robots.txt veta ?pagina=): segue para a próxima listagem
                 except Exception as e:  # noqa: BLE001
                     self.avisar(f"erro em {url}: {e}")
                     continue
