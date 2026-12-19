@@ -93,7 +93,7 @@ function derivar(o, agora) {
   if (o.avaliacao && o.lance) { o.desconto = 1 - o.lance / o.avaliacao; o.baseDesc = "da avaliação"; }
   else if (p1 && o.lance && p1 > o.lance) { o.desconto = 1 - o.lance / p1; o.baseDesc = "do 1º leilão"; }
   else { o.desconto = null; o.baseDesc = null; }
-  if (o.desconto != null && o.desconto < 0) o.desconto = null;
+  if (o.desconto != null && o.desconto < 0.005) o.desconto = null;
 }
 
 // ------------------------------------------------------------------ filtros
@@ -285,64 +285,25 @@ const TELAS = {};
 
 TELAS.inicio = () => {
   const agora0 = new Date(); HV.lotes.forEach(o => derivar(o, agora0));
-  const lista = HV.lotes.filter(o => !o.encerrado);
-  const st = HV.stats;
-  const porCidade = new Map(); lista.forEach(o => { const k = o.cidade + "/" + o.uf; porCidade.set(k, (porCidade.get(k) || 0) + 1); });
-  const topo = [...porCidade].sort((a, b) => b[1] - a[1]).slice(0, 5);
-  const fontesN = HV.statsFontes;
+  const lista = HV.lotes.filter(o => !o.encerrado && !ocultos.has(o.id));
+  const porCidade = new Map(); lista.forEach(o => { if (o.cidade) { const k = o.cidade + "/" + o.uf; porCidade.set(k, (porCidade.get(k) || 0) + 1); } });
+  const topo = [...porCidade].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const breve = lista.filter(o => o.prox?.data).sort((a, b) => a.prox.data - b.prox.data).slice(0, 8);
   app().innerHTML = `
-  <section class="envolve heroi">
-    <div>
-      <p class="rotulo ponto">Leilões de imóveis de todo o Brasil</p>
-      <h1>Todos os leilões de imóveis do Brasil, num só lugar.</h1>
-      <p class="sub">${nf0.format(lista.length)} imóveis abertos agora, de bancos, governo, tribunais e leiloeiros oficiais. Monitoramos ${nf0.format(fontesN.total)} fontes: a lista oficial de leiloeiros das Juntas Comerciais, Caixa, bancos, PGFN, SPU, Terracap e os tribunais (agenda do TJDFT, Exe-PJe dos 24 TRTs e Justiça Federal).</p>
-      <form class="cartao busca-rapida" id="f-rapida">
-        <div class="linha"><label for="q-cidade">Cidade</label><input id="q-cidade" list="lista-cidades" placeholder="Ex.: Campinas, SP" autocomplete="off"></div>
-        <div class="linha"><label for="q-tipo">Tipo</label><select id="q-tipo"><option value="">Todos</option>${HV.meta.tipos.map(t => `<option>${esc(t)}</option>`).join("")}</select></div>
-        <div class="acoes"><button class="botao">Buscar imóveis</button><a class="botao claro" href="#mapa">Mapa</a></div>
-      </form>
-      <datalist id="lista-cidades">${HV.cidades.map(c => `<option value="${esc(c.cidade)}, ${esc(c.uf)}">`).join("")}</datalist>
-      <p class="mini mudo" style="margin-top:10px">Busque sem cadastro · Favoritos e buscas ficam no seu navegador</p>
-    </div>
-    <aside class="cartao cidades">
-      <h2 style="font-size:28px">Onde você quer comprar?</h2>
-      <p class="mudo peq" style="margin-top:6px">As cidades com mais imóveis abertos agora.</p>
-      <div class="grade">${topo.map(([k, n]) => `<a href="#imoveis" data-cidade="${esc(k)}">${esc(k.split("/")[0])}<small>${n}</small></a>`).join("")}<a href="#imoveis">Buscar em outra cidade</a></div>
-      <div class="selecoes">${SELECOES.slice(0, 3).map((s, i) => `<button class="chip" data-sel="${i}">${esc(s[0])}</button>`).join("")}</div>
-    </aside>
+  <section class="envolve heroi heroi-limpo">
+    <h1>Imóveis em leilão em todo o Brasil</h1>
+    <p class="sub">${plural(lista.length, "imóvel aberto", "imóveis abertos")} agora.</p>
+    <form class="busca-rapida" id="f-rapida">
+      <input id="q-cidade" list="lista-cidades" placeholder="Cidade (ex.: Campinas, SP)" autocomplete="off" aria-label="Cidade">
+      <select id="q-tipo" aria-label="Tipo"><option value="">Todos os tipos</option>${HV.meta.tipos.map(t => `<option>${esc(t)}</option>`).join("")}</select>
+      <button class="botao">Buscar</button>
+    </form>
+    <datalist id="lista-cidades">${HV.cidades.map(c => `<option value="${esc(c.cidade)}, ${esc(c.uf)}">`).join("")}</datalist>
+    <div class="selecoes">${SELECOES.map((s, i) => `<button class="chip" data-sel="${i}">${esc(s[0])}</button>`).join("")}</div>
+    <div class="cidades-topo">${topo.map(([k, n]) => `<a href="#imoveis" data-cidade="${esc(k)}">${esc(k.split("/")[0])} <span>${n}</span></a>`).join("")}</div>
   </section>
-  <section class="numeros"><div class="envolve">
-    <div><b>${nf0.format(lista.length)}</b><span>imóveis abertos na busca</span></div>
-    <div><b>${nf0.format(new Set(lista.map(o => o.cidade + o.uf)).size)}</b><span>cidades em ${new Set(lista.map(o => o.uf)).size} estados</span></div>
-    <div><b>${nf0.format(fontesN.total)}</b><span>fontes monitoradas: leiloeiros, bancos, governo e tribunais</span></div>
-    <div><b>${st.desconto_mediano != null ? pct(st.desconto_mediano) : "—"}</b><span>desconto mediano sobre a referência</span></div>
-  </div></section>
-  <section class="secao"><div class="envolve">
-    <header><div><h2>Caixa, bancos e leiloeiros na mesma lista.</h2><p>Atalhos para as buscas mais comuns. Todos os filtros do Leilão Imóvel e do Leilão Aqui estão na busca, juntos.</p></div></header>
-    <div class="selecoes">${SELECOES.map((s, i) => `<button class="chip" data-sel="${i}">${esc(s[0])} ↗</button>`).join("")}</div>
-  </div></section>
-  <section class="secao"><div class="envolve">
-    <div class="diferencial">
-      <div><p class="rotulo" style="color:inherit;opacity:.8">O diferencial</p>
-        <h2>Os leilões que ninguém está mostrando.</h2>
-        <p>Juntamos a lista oficial de leiloeiros das Juntas Comerciais com os sites de bancos, PGFN, SPU (imóveis da União), Terracap e as agendas oficiais dos tribunais. Dos ${nf0.format(fontesN.planilha)} sites de leiloeiros da lista oficial, ${nf0.format(fontesN.novas)} não estão entre as fontes de um dos principais agregadores do mercado, que acompanha ${nf0.format(fontesN.concorrente)} sites. O Hasta Vista vai buscar em todos, todos os dias.</p>
-        </div>
-      <div class="barras">
-        ${[["Fontes monitoradas pelo Hasta Vista", fontesN.total], ["Sites acompanhados por um dos principais agregadores", fontesN.concorrente], ["Leiloeiros da lista oficial fora desse agregador", fontesN.novas]].map(([r, v]) => `<div class="b"><span>${esc(r)}: <b>${nf0.format(v)}</b></span><div><i style="width:${Math.round(v / fontesN.total * 100)}%"></i></div></div>`).join("")}
-      </div>
-    </div>
-  </div></section>
-  <section class="secao"><div class="envolve">
-    <header><div><h2>O lance é só o começo da conta.</h2><p>Antes de dar o lance, veja quanto a compra custa de verdade: comissão do leiloeiro, ITBI, registro e dívidas.</p></div><a class="botao claro" href="#calculadora">Abrir a calculadora</a></header>
-    <div class="passos">
-      <div class="cartao"><span class="rotulo">Encontre</span><h3>Uma busca, todas as fontes</h3><p class="mudo">Filtre por cidade, bairro, preço, desconto, ocupação, FGTS, financiamento, banco e leiloeiro.</p></div>
-      <div class="cartao"><span class="rotulo">Compare</span><h3>Datas e praças claras</h3><p class="mudo">1º e 2º leilão com data, hora e lance mínimo, e o desconto sobre a avaliação ou sobre o 1º leilão.</p></div>
-      <div class="cartao"><span class="rotulo">Decida</span><h3>Custo total da compra</h3><p class="mudo">Comissão, ITBI, registro e dívidas somados ao lance, com o preço por m².</p></div>
-    </div>
-  </div></section>
-  <section class="secao"><div class="envolve faq"><h2 style="margin-bottom:14px">Perguntas frequentes</h2>
-    ${FAQ.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("")}
-  </div></section>`;
+  ${breve.length ? `<section class="envolve secao"><header><h2>Encerram em breve</h2><a href="#imoveis" id="ver-breve">Ver todos</a></header>
+    <div class="grade-lotes" id="grade-breve">${breve.map(o => cartao(o, agora0)).join("")}</div></section>` : ""}`;
   $("#f-rapida").addEventListener("submit", e => {
     e.preventDefault();
     const v = $("#q-cidade").value.trim(); const tipo = $("#q-tipo").value;
@@ -353,6 +314,8 @@ TELAS.inicio = () => {
   });
   $$("[data-cidade]").forEach(a => a.addEventListener("click", () => { F = { ...F0, cidades: [a.dataset.cidade] }; salvarFiltros(); }));
   $$("[data-sel]").forEach(b => b.addEventListener("click", () => { F = { ...F0, ...SELECOES[+b.dataset.sel][1] }; salvarFiltros(); location.hash = "imoveis"; }));
+  $("#ver-breve")?.addEventListener("click", () => { F = { ...F0 }; ordem = "encerra"; salvarFiltros(); });
+  if ($("#grade-breve")) ligarCartoes($("#grade-breve"), () => TELAS.inicio());
 };
 
 const SELECOES = [
@@ -362,13 +325,11 @@ const SELECOES = [
   ["50% ou mais de desconto", { descMin: 50 }], ["Encerram em 7 dias", { data: "7" }], ["Desocupados", { ocupacao: "Desocupado" }],
 ];
 const FAQ = [
-  ["O Hasta Vista realiza os leilões?", "Não. Somos um buscador: reunimos os anúncios publicados por leiloeiros oficiais, bancos, órgãos públicos e tribunais. O lance, o cadastro e o pagamento acontecem sempre no site de quem conduz a venda, e o edital de lá é o que vale."],
-  ["De onde vêm os imóveis?", "Dos sites de origem: Caixa, bancos (Itaú, Santander, Bradesco, Banco do Brasil, Inter, BRB e outros), PGFN, SPU/VendasGov, Terracap, tribunais (LeiloJus do TJDFT, Exe-PJe dos TRTs, Justiça Federal) e cerca de mil sites de leiloeiros."],
-  ["Com que frequência os dados são atualizados?", "A coleta roda todos os dias. Cada imóvel mostra a fonte e a data em que foi visto. Antes de agir, confira o anúncio e os documentos atuais no site de origem."],
-  ["O desconto mostrado é sobre o preço de mercado?", "Não. O desconto é calculado sobre a avaliação informada no anúncio; quando não há avaliação, sobre o valor do 1º leilão. Valor de mercado é outra coisa: compare com vendas na região antes de decidir."],
-  ["Quem paga IPTU e condomínio atrasados?", "Depende do edital. Na Caixa, a regra vem no anúncio (às vezes o banco paga acima de 10% da avaliação). Em leilões judiciais, em geral os débitos de IPTU se sub-rogam no preço (art. 130 do CTN), mas condomínio pode ficar com o arrematante. Leia o edital."],
-  ["Posso usar FGTS ou financiamento?", "Alguns imóveis aceitam. Use os filtros \"Aceita FGTS\" e \"Aceita financiamento\". As condições finais estão no edital e dependem da aprovação do banco."],
-  ["Sou leiloeiro. Como coloco meus lotes aqui?", "Seu site provavelmente já está na nossa lista de fontes. Para entrar mais rápido e com dados completos, publique um arquivo de lotes (feed) no formato da página Para leiloeiros."],
+  ["O Hasta Vista realiza os leilões?", "Não. O lance, o cadastro e o pagamento acontecem no site de quem conduz a venda, e o edital de lá é o que vale."],
+  ["O desconto é sobre o preço de mercado?", "Não. É sobre a avaliação do anúncio; sem avaliação, sobre o valor do 1º leilão. Compare com vendas na região antes de decidir."],
+  ["Quem paga IPTU e condomínio atrasados?", "Depende do edital. Na Caixa, a regra vem no anúncio (às vezes o banco paga o que passar de 10% da avaliação). Em leilões judiciais, em geral o IPTU é quitado com o preço (art. 130 do CTN); o condomínio, conforme o edital."],
+  ["Posso usar FGTS ou financiamento?", "Alguns imóveis aceitam: use os filtros \"Aceita FGTS\" e \"Aceita financiamento\". As condições finais estão no edital e dependem da aprovação do banco."],
+  ["Com que frequência os dados mudam?", "A base é atualizada todos os dias. Antes de agir, confira o anúncio e os documentos no site de origem."],
 ];
 
 TELAS.imoveis = () => {
@@ -393,7 +354,7 @@ TELAS.imoveis = () => {
       <input class="campo" id="busca-cidade" list="lista-cidades2" placeholder="Buscar cidade" style="margin-top:10px">
       <datalist id="lista-cidades2">${HV.cidades.map(c => `<option value="${esc(c.cidade)}/${esc(c.uf)}">`).join("")}</datalist>
       <div class="escolhidos">${F.cidades.map(c => `<button data-tira="cidades" data-valor="${esc(c)}" aria-label="Remover ${esc(c)}">${esc(c)} ×</button>`).join("")}</div>
-      ${bairros.length ? `<select class="campo" id="bairro" style="margin-top:8px"><option value="">Todos os bairros</option>${bairros.map(b => `<option ${F.bairros.includes(b) ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>` : `<p class="dica">A cidade vale sozinha. Com uma cidade escolhida, dá para filtrar o bairro.</p>`}
+      ${bairros.length ? `<select class="campo" id="bairro" style="margin-top:8px"><option value="">Todos os bairros</option>${bairros.map(b => `<option ${F.bairros.includes(b) ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>` : ``}
     </div>
     <div class="grupo"><span class="rotulo">Tipo de imóvel</span>${HV.meta.tipos.filter(t => fTipo.has(t) || F.tipos.includes(t)).map(t => op("tipos", t, t, fTipo.get(t) || 0, F.tipos.includes(t))).join("")}</div>
     <div class="grupo"><span class="rotulo">Modalidade de venda</span>${[...HV.meta.modalidades, "Não informada"].filter(m => fMod.has(m) || F.modalidades.includes(m)).map(m => op("modalidades", m, m, fMod.get(m) || 0, F.modalidades.includes(m))).join("")}</div>
@@ -718,10 +679,7 @@ TELAS.fontes = () => { location.hash = "#inicio"; };  // a lista de fontes não 
 // ------------------------------------------------------------------ páginas de texto
 TELAS.leiloeiros = () => {
   app().innerHTML = `<div class="envolve pagina-texto"><h1>Para leiloeiros</h1>
-  <p>O Hasta Vista mostra os imóveis do seu site para quem procura em todo o Brasil e manda o interessado direto para a página do lote, onde ele se cadastra e dá o lance. Não cobramos para listar.</p>
-  <h2>Seu site provavelmente já está aqui</h2><p>Monitoramos a lista oficial de leiloeiros das Juntas Comerciais e visitamos os sites todos os dias. Se os seus imóveis ainda não aparecem, envie seus lotes no formato abaixo.</p>
-  <h2>Entre mais rápido com um arquivo de lotes (feed)</h2>
-  <p>Publique um endereço fixo com seus lotes abertos em JSON (ou CSV com as mesmas colunas). O robô lê esse endereço todos os dias: os dados chegam completos, sem depender da leitura das páginas.</p>
+  <p>Publique um endereço fixo com seus lotes abertos em JSON (ou CSV com as mesmas colunas). Lemos esse endereço todos os dias e o interessado vai direto para a página do lote no seu site. Não cobramos para listar.</p>
   <pre>{
   "leiloeiro": "Nome do Leiloeiro Oficial",
   "matricula": "JUCESP 000",
@@ -750,13 +708,8 @@ TELAS.leiloeiros = () => {
   <p>Campos obrigatórios: id, url, tipo, uf, cidade e pelo menos uma praça com data e valor. ${CONFIG.contato ? `Envie o endereço do feed para <b>${esc(CONFIG.contato)}</b>.` : "O canal para cadastrar o endereço do feed entra no ar junto com o site."}</p></div>`;
 };
 TELAS.sobre = () => {
-  const st = HV.stats;
-  app().innerHTML = `<div class="envolve pagina-texto"><h1>Como funciona a coleta</h1>
-  <p>O Hasta Vista é um serviço de pesquisa. Não conduzimos leilões nem recebemos lances ou pagamentos.</p>
-  <h2>De onde vêm os dados</h2><p>Todo dia um robô visita as fontes: as listas oficiais da Caixa por estado, as vitrines dos bancos (Itaú, Santander, Bradesco, Banco do Brasil, Inter, BRB), a PGFN, o VendasGov da SPU, a Terracap, a agenda oficial do TJDFT (LeiloJus), a consulta de leilões do Exe-PJe dos TRTs, os editais da Justiça Federal e os sites de leiloeiros. Para cada site, o robô usa um conector específico quando existe; para a cauda longa de pequenos leiloeiros, um leitor genérico reconhece a página do lote e extrai preço, praças, endereço e documentos.</p>
-  <p>Os anúncios, valores e documentos são os publicados na origem. O botão do leiloeiro leva ao anúncio original. Se um mesmo imóvel aparece em duas fontes (por exemplo, na vitrine do banco e no site do leiloeiro), juntamos os dois.</p>
-  <h2>Atualização e limites</h2><p>A frequência e a disponibilidade variam por site; uma mudança pode aparecer primeiro na origem. Confira sempre o edital atual antes de agir. Endereços sem número aparecem no mapa pelo centro da cidade.</p>
-  ${HV.meta.amostra ? `<h2>Esta versão</h2><p>Esta é uma prévia com uma amostra real de ${nf0.format(st.lotes)} imóveis coletados em ${dataBR(new Date(st.gerado_em))} de ${st.fontes_com_lotes} fontes. Com a coleta diária ligada, a base passa a ter todos os imóveis de todas as fontes.</p>` : ""}</div>`;
+  app().innerHTML = `<div class="envolve pagina-texto"><h1>Ajuda</h1>
+    <div class="faq">${FAQ.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("")}</div></div>`;
 };
 
 // ------------------------------------------------------------------ roteador
@@ -786,7 +739,7 @@ async function iniciar() {
   const b = new URLSearchParams(location.search).get("b");
   if (b) { try { F = { ...F0, ...JSON.parse(decodeURIComponent(escape(atob(b)))) }; salvarFiltros(); } catch {} }
   if (HV.meta.amostra) { const a = $("#aviso"); a.hidden = false; a.textContent = `Prévia com amostra real: ${nf0.format(HV.lotes.length)} imóveis de ${HV.meta.fontes.length} fontes, coletados em ${dataBR(new Date(HV.meta.gerado_em))}. Com a coleta diária ligada, entram todas as ${nf0.format(HV.statsFontes.total)} fontes.`; }
-  $("#rodape-dados").innerHTML = `<p class="mini">Dados atualizados em ${dataBR(new Date(HV.meta.gerado_em))} · ${plural(HV.lotes.length, "imóvel", "imóveis")} · ${plural(HV.statsFontes.total, "fonte")} monitoradas. Mapa: contornos svg-maps (CC BY 4.0); municípios: IBGE via kelvins/municipios-brasileiros.</p>`;
+  $("#rodape-dados").innerHTML = `<p class="mini mudo">Atualizado em ${dataBR(new Date(HV.meta.gerado_em))} · Mapa: svg-maps (CC BY 4.0) · Municípios: IBGE.</p>`;
   contarFavs();
   $("#menu-btn").onclick = () => { const n = $("#nav"); n.classList.toggle("aberto"); $("#menu-btn").setAttribute("aria-expanded", n.classList.contains("aberto")); };
   addEventListener("hashchange", rota);

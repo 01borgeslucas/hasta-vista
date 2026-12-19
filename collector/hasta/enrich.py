@@ -43,12 +43,49 @@ def _df(lote: Lote) -> None:
         lote.bairro = lote.bairro or ra
 
 
+def _limpar_pracas(lote: Lote) -> None:
+    """Texto de anúncio traz muitos valores e datas (avaliação atualizada, incremento, débitos,
+    editais anteriores). Fica uma praça por número, a mais plausível, e saem valores absurdos."""
+    from datetime import datetime
+    from .util import BRT
+    agora_ = agora()
+    piso = max(1000.0, (lote.avaliacao or 0) * 0.05)
+    boas = [p for p in lote.pracas if p.valor is None or p.valor >= piso]
+    escolhida: dict = {}
+    for p in boas:
+        nota = ((p.data or datetime.min.replace(tzinfo=BRT)) >= agora_, p.valor is not None,
+                p.data or datetime.min.replace(tzinfo=BRT))
+        if p.numero not in escolhida or nota > escolhida[p.numero][0]:
+            escolhida[p.numero] = (nota, p)
+    lote.pracas = [x[1] for _, x in sorted(escolhida.items(), key=lambda kv: kv[0] if kv[0] else 99)]
+    # 2ª praça antes da 1ª, ou mais cara que a 1ª, é sinal de leitura errada: mantém só a 1ª
+    p1 = next((p for p in lote.pracas if p.numero == 1), None)
+    p2 = next((p for p in lote.pracas if p.numero == 2), None)
+    if p1 and p2 and ((p1.data and p2.data and p2.data < p1.data) or (p1.valor and p2.valor and p2.valor > p1.valor * 1.01)):
+        lote.pracas = [p for p in lote.pracas if p.numero != 2]
+
+
+_PALAVRAS_RURAIS = re.compile(r"fazenda|s[íi]tio|ch[áa]cara|gleba|rural|hectare|\bha\b|alqueire", re.I)
+
+
+def _tipo_pela_area(lote: Lote) -> None:
+    """Área de hectares não é garagem, apartamento ou sala."""
+    area = lote.area_terreno or lote.area_total or lote.area_privativa
+    if area and area >= 20000 and lote.tipo in ("Garagem/Box", "Apartamento", "Comercial", "Outros"):
+        texto = " ".join(filter(None, (lote.titulo, lote.descricao)))
+        lote.tipo = "Rural" if _PALAVRAS_RURAIS.search(texto) or area >= 100000 else "Terreno"
+
+
 def finalizar(lote: Lote, categoria: str | None = None, modalidade_txt: str | None = None) -> Lote:
     lote.tipo = tipo_imovel(categoria or lote.tipo, lote.titulo)
     if lote.tipo == "Outros" and lote.descricao:
         lote.tipo = tipo_imovel(None, lote.descricao[:240])
     lote.modalidade = modalidade(modalidade_txt or lote.modalidade, lote.fonte) or lote.modalidade
-    lote.banco = lote.banco or banco(lote.comitente) or banco_no_texto(" ".join(filter(None, (lote.titulo, lote.descricao))))
+    # Em leilão judicial, banco citado no texto costuma ser o credor do processo, não quem vende.
+    if lote.modalidade == "Judicial":
+        lote.banco = banco(lote.comitente)
+    else:
+        lote.banco = lote.banco or banco(lote.comitente) or banco_no_texto(" ".join(filter(None, (lote.titulo, lote.descricao))))
     if not (lote.uf and geo.municipio(lote.uf, lote.cidade)):
         # cidade ausente ou não reconhecida: procura no título, no endereço e na descrição
         c, u = local_do_texto(" . ".join(filter(None, (lote.titulo, lote.endereco, (lote.descricao or "")[:1500]))), lote.uf)
@@ -76,7 +113,8 @@ def finalizar(lote: Lote, categoria: str | None = None, modalidade_txt: str | No
     lote.processo = lote.processo or processo_cnj(texto)
 
     # ordem das praças e consistência
-    lote.pracas.sort(key=lambda p: (p.numero if p.numero else 99))
+    _limpar_pracas(lote)
+    _tipo_pela_area(lote)
 
     if lote.lat is None and lote.uf:
         pt = geo.ponto_aproximado(lote.uf, lote.cidade, lote.url)

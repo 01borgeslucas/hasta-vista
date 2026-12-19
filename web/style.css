@@ -46,3 +46,49 @@ footer.rodape{margin-top:72px;border-top:1px solid var(--line);padding:40px 0 56
 .aviso-amostra{background:var(--alerta-suave);color:var(--alerta);font-size:14px;padding:8px 0;text-align:center}
 .carregando{padding:120px 20px;text-align:center;color:var(--muted)}
 .barra-prog{width:min(320px,80vw);height:6px;margin:16px auto 0;border-radius:9px;background:var(--line);overflow:hidden}.barra-prog i{display:block;height:100%;width:0;background:var(--verde)}
+
+/* ===== Visual limpo (dez/2026): fundo branco, uma cor de destaque, sem serifa, sem sombras ===== */
+:root{
+  --bg:light-dark(#ffffff,#0e1110);--card:light-dark(#ffffff,#151917);--ink:light-dark(#161a18,#e9ecea);
+  --muted:light-dark(#6a716d,#9aa39e);--line:light-dark(#ebedeb,#252b28);--verde:light-dark(#1f4a3a,#8fd0ae);
+  --verde-2:light-dark(#173a2d,#a9dfc3);--verde-suave:light-dark(#f2f5f3,#1a221e);--foto:light-dark(#f1f3f2,#1b201d);
+  --sombra:none;--raio:10px}
+h1,h2,h3,.serif{font-family:"DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:clamp(20px,2.4vw,24px)}h3{font-size:18px}
+.rotulo{color:var(--muted);letter-spacing:.06em;font-weight:600}
+.chip{min-height:34px;padding:0 14px;font-weight:500;font-size:14px}
+.botao{min-height:42px;border-radius:8px;font-weight:600}
+.cartao{box-shadow:none}
+header.topo{background:color-mix(in srgb,var(--bg) 96%,transparent)}
+.topo .envolve{height:60px}.marca{font-size:21px}
+.nav a{font-size:14px;color:var(--muted)}.nav a[aria-current=page]{color:var(--ink);font-weight:600}.nav a:hover{background:transparent;color:var(--ink)}
+footer.rodape{margin-top:56px;padding:28px 0 40px}
+.rodape-linha{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:12px}
+.rodape-linha nav{display:flex;flex-wrap:wrap;gap:4px 18px}.rodape-linha nav a{display:inline;padding:0}
+.preco b,.numeros b,.parecidos a b,.kpis b{font-family:"DM Sans",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.02em}
+/* página inicial */
+.heroi-limpo{display:block!important;padding-top:56px;padding-bottom:28px;max-width:860px}
+.heroi-limpo .sub{color:var(--muted);margin:8px 0 22px;font-size:17px}
+.heroi-limpo .busca-rapida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) auto;gap:8px;padding:0;border:0;background:none}
+.heroi-limpo .busca-rapida input,.heroi-limpo .busca-rapida select{min-height:46px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--card)}
+.heroi-limpo .selecoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cidades-topo{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:14px}
+.cidades-topo a{color:var(--ink);text-decoration:none}.cidades-topo a span{color:var(--muted)}.cidades-topo a:hover{color:var(--verde)}
+.secao header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.secao header a{font-size:14px;text-decoration:none}
+@media (max-width:640px){.heroi-limpo .busca-rapida{grid-template-columns:1fr}}
+/* cartões de imóvel mais leves */
+.lote .faixa{background:transparent!important;border-bottom:1px solid var(--line);color:var(--muted)!important;font-size:11px;font-weight:600;letter-spacing:.08em;padding:8px 16px}
+.lote .faixa.urgente{color:var(--alerta)!important}
+.lote .corpo{padding:16px;gap:10px}
+.lote h3{font-size:17px;line-height:1.3}
+.lote .linha-tipo{color:var(--muted);font-weight:600;letter-spacing:.06em}
+.lote dl{font-size:13.5px}
+.etiquetas span{font-weight:500}
+.filtros h2,.resumo-busca h1{font-size:clamp(22px,2.6vw,28px)}
+.pagina-texto{max-width:760px}.pagina-texto h1{margin:40px 0 18px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin-top:8px;color:var(--muted)}
+.foto img{z-index:1}.foto .selo,.foto .vend,.foto .acoes-foto{z-index:2}
+.foto .selo,.foto .vend{font-weight:600;font-size:11px;background:color-mix(in srgb,var(--card) 92%,transparent)}
+.resumo-busca h1{font-size:clamp(24px,2.8vw,30px)!important}
+.resumo-busca p{color:var(--muted)}

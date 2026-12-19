@@ -8,7 +8,7 @@
 <meta name="description" content="Todos os leilões de imóveis do Brasil num só lugar: Caixa, bancos, governo, tribunais e leiloeiros oficiais, com filtros, mapa e custo total da compra.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="telas.css">
 </head>
@@ -25,7 +25,6 @@
       <a href="#imoveis">Imóveis</a>
       <a href="#mapa">Mapa</a>
       <a href="#calculadora">Calculadora</a>
-      <a href="#leiloeiros">Para leiloeiros</a>
       <a href="#favoritos">Favoritos <span class="contagem" id="n-favs">0</span></a>
     </nav>
   </div>
@@ -34,16 +33,11 @@
 <main id="app"><div class="carregando"><p>Carregando os leilões…</p><div class="barra-prog"><i id="prog"></i></div><p class="mini" id="prog-txt"></p></div></main>
 
 <footer class="rodape">
-  <div class="envolve colunas">
-    <div>
-      <a class="marca" href="#inicio"><span><b>hasta</b> <span>vista</span></span></a>
-      <p style="margin-top:10px">Agregamos leilões de imóveis publicados por leiloeiros oficiais, bancos, órgãos públicos e tribunais. Não somos leiloeiro: o lance é sempre dado no site de quem conduz a venda, e o edital de lá é o que vale.</p>
-    </div>
-    <div><h4>Encontrar</h4><a href="#imoveis">Buscar imóveis</a><a href="#mapa">Mapa</a><a href="#favoritos">Favoritos e buscas salvas</a></div>
-    <div><h4>Analisar</h4><a href="#calculadora">Calculadora de custo total</a><a href="#sobre">Como funciona a coleta</a></div>
-    <div><h4>Para leiloeiros</h4><a href="#leiloeiros">Envie seus lotes</a><a href="#leiloeiros">Formato do arquivo (feed)</a></div>
+  <div class="envolve rodape-linha">
+    <a class="marca" href="#inicio"><span><b>hasta</b> <span>vista</span></span></a>
+    <nav><a href="#imoveis">Imóveis</a><a href="#mapa">Mapa</a><a href="#calculadora">Calculadora</a><a href="#favoritos">Favoritos</a><a href="#sobre">Ajuda</a><a href="#leiloeiros">Para leiloeiros</a></nav>
   </div>
-  <div class="envolve" style="margin-top:28px" id="rodape-dados"></div>
+  <div class="envolve"><p class="mini mudo">Não somos leiloeiro: o lance é dado no site de quem conduz a venda, e o edital de lá é o que vale.</p><div id="rodape-dados"></div></div>
 </footer>
 
 <script src="mapa-br.js"></script>

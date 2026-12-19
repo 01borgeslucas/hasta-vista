@@ -9,6 +9,7 @@ from concurrent.futures import TimeoutError as FuturesTimeout, ThreadPoolExecuto
 from datetime import datetime
 from pathlib import Path
 
+from .enrich import finalizar
 from . import export, registry
 from .connectors import CONECTORES
 from .dedupe import deduplicar
@@ -101,7 +102,8 @@ def consolidar(parciais: Path, estado_arq: Path, web_data: Path, registro_csv: P
     lotes: list[Lote] = []
     for arq in sorted(parciais.glob("*.jsonl.gz")):
         with gzip.open(arq, "rt", encoding="utf-8") as f:
-            lotes.extend(lote_de_dict(json.loads(linha)) for linha in f if linha.strip())
+            # as regras de limpeza valem também para o que foi coletado antes delas
+            lotes.extend(finalizar(lote_de_dict(json.loads(linha))) for linha in f if linha.strip())
     saude = {}
     for arq in sorted(parciais.glob("*.saude.json")):
         for s in json.loads(arq.read_text(encoding="utf-8")):
