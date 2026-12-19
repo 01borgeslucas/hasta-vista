@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -36,6 +37,7 @@ def main(argv=None):
     c.add_argument("--sem-br", action="store_true", help="pula fontes que exigem IP do Brasil")
     c.add_argument("--so-br", action="store_true", help="só fontes que exigem IP do Brasil")
     c.add_argument("--max-paginas", type=int, default=25); c.add_argument("--trabalhadores", type=int, default=8)
+    c.add_argument("--prazo-min", type=float, default=None, help="tempo máximo da parte; fontes travadas são abandonadas")
     sub.add_parser("consolidar")
     sub.add_parser("amostra")
     sub.add_parser("relatorio")
@@ -69,8 +71,12 @@ def main(argv=None):
             fontes = [x for x in fontes if x["requer_ip_br"]]
         i, n = map(int, a.shard.split("/"))
         fontes = [x for k, x in enumerate(sorted(fontes, key=lambda x: x["dominio"])) if k % n == i - 1][: a.limite or None]
-        r = pipeline.coletar(fontes, DADOS / "parciais", a.rotulo or f"parte-{i}-de-{n}", trabalhadores=a.trabalhadores, max_paginas=a.max_paginas)
+        r = pipeline.coletar(fontes, DADOS / "parciais", a.rotulo or f"parte-{i}-de-{n}", trabalhadores=a.trabalhadores,
+                             max_paginas=a.max_paginas, prazo_min=a.prazo_min)
         print(r)
+        if a.prazo_min:
+            sys.stdout.flush()
+            os._exit(0)  # não espera fontes travadas (threads presas no navegador ou na rede)
     elif a.cmd == "consolidar":
         st = pipeline.consolidar(DADOS / "parciais", DADOS / "estado.json.gz", WEB, REG)
         print({k: v for k, v in st.items() if not k.startswith("por_")})

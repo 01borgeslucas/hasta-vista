@@ -5,7 +5,7 @@ import gzip
 import json
 import logging
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import TimeoutError as FuturesTimeout, ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
@@ -62,24 +62,38 @@ def coletar_fonte(fonte: dict, opcoes: dict) -> tuple[list[Lote], dict]:
     return lotes, saude
 
 
-def coletar(fontes: list[dict], saida: Path, rotulo: str = "parcial", trabalhadores: int = 8, **opcoes) -> dict:
+def coletar(fontes: list[dict], saida: Path, rotulo: str = "parcial", trabalhadores: int = 8,
+            prazo_min: float | None = None, **opcoes) -> dict:
+    """Coleta as fontes em paralelo. Com `prazo_min`, para de esperar depois desse tempo: as fontes
+    que travaram ficam registradas na saúde e o resto é gravado normalmente."""
     saida.mkdir(parents=True, exist_ok=True)
     arq_conh = saida.parent / "conhecidos.json.gz"
     if arq_conh.exists() and "conhecidos" not in opcoes:
         opcoes["conhecidos"] = set(json.loads(gzip.open(arq_conh, "rt").read()))
     arq_lotes = saida / f"{rotulo}.jsonl.gz"
-    saude = []
-    total = 0
-    with gzip.open(arq_lotes, "wt", encoding="utf-8") as f, ThreadPoolExecutor(trabalhadores) as ex:
-        futuros = {ex.submit(coletar_fonte, fo, opcoes): fo for fo in fontes}
-        for fut in as_completed(futuros):
-            lotes, s = fut.result()
-            saude.append(s)
-            for l in lotes:
-                f.write(json.dumps(l.to_dict(), ensure_ascii=False) + "\n")
-            total += len(lotes)
+    saude, total = [], 0
+    limite = time.monotonic() + prazo_min * 60 if prazo_min else None
+    ex = ThreadPoolExecutor(trabalhadores)
+    futuros = {ex.submit(coletar_fonte, fo, opcoes): fo for fo in fontes}
+    with gzip.open(arq_lotes, "wt", encoding="utf-8") as f:
+        try:
+            for fut in as_completed(futuros, timeout=(limite - time.monotonic()) if limite else None):
+                lotes, s = fut.result()
+                saude.append(s)
+                for l in lotes:
+                    f.write(json.dumps(l.to_dict(), ensure_ascii=False) + "\n")
+                total += len(lotes)
+        except FuturesTimeout:
+            for fut, fo in futuros.items():
+                if not fut.done():
+                    fut.cancel()
+                    saude.append({"dominio": fo["dominio"], "conector": fo.get("conector"), "lotes": 0,
+                                  "erro": f"travou: passou do prazo de {prazo_min:g} min da parte", "avisos": [],
+                                  "duracao_s": None, "quando": agora().isoformat(timespec="minutes")})
+            log.warning("prazo da parte esgotado; %d fontes abandonadas", sum(1 for x in futuros if not x.done()))
+    ex.shutdown(wait=False, cancel_futures=True)
     (saida / f"{rotulo}.saude.json").write_text(json.dumps(saude, ensure_ascii=False, indent=1), encoding="utf-8")
-    return {"fontes": len(fontes), "lotes": total}
+    return {"fontes": len(fontes), "lotes": total, "travadas": sum(1 for x in saude if (x.get("erro") or "").startswith("travou"))}
 
 
 # ---------------------------------------------------------------------------- consolidação
