@@ -87,8 +87,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: >-
           ${{ vars.COLETA_NO_BRASIL == 'true'
-              && 'python3 -m hasta coletar --rotulo brasil --trabalhadores 24'
-              || 'python3 -m hasta coletar --so-br --rotulo brasil' }}
+              && 'python3 -m hasta coletar --rotulo brasil --trabalhadores 24 --prazo-min 240'
+              || 'python3 -m hasta coletar --so-br --rotulo brasil --trabalhadores 8 --prazo-min 240' }}
       - uses: actions/upload-artifact@v4
         with:
           name: parte-brasil
