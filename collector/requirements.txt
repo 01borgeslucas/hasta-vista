@@ -4,3 +4,4 @@ lxml>=5.0
 openpyxl>=3.1
 playwright>=1.45
 pytest>=8.0
+protego>=0.3

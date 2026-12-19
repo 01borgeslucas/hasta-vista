@@ -15,10 +15,10 @@ import os
 import threading
 import time
 from pathlib import Path
-from urllib import robotparser
 from urllib.parse import urlparse
 
 import requests
+from protego import Protego
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -29,6 +29,7 @@ UA = os.environ.get(
 )
 # Navegadores abertos ao mesmo tempo (cada Chromium pesa ~300 MB; a máquina da coleta é pequena).
 _NAVEGADORES = threading.BoundedSemaphore(int(os.environ.get("HV_NAVEGADORES", "3")))
+ROBO = "HastaVistaBot"  # nome do robô no User-agent, usado para as regras do robots.txt
 CACHE = Path(os.environ.get("HV_CACHE", Path(__file__).resolve().parents[1] / ".cache" / "http"))
 
 
@@ -50,34 +51,38 @@ class Http:
         if self.proxy_br:
             self.s.proxies = {"http": os.environ["HV_PROXY_BR"], "https": os.environ["HV_PROXY_BR"]}
         self._ultimo: dict[str, float] = {}
-        self._robots: dict[str, robotparser.RobotFileParser | None] = {}
+        self._robots: dict[str, Protego | None] = {}
+        self._atraso: dict[str, float] = {}  # Crawl-delay pedido pelo site
         self._trava = threading.Lock()
         self._navegador = None
         CACHE.mkdir(parents=True, exist_ok=True)
 
     # ------------------------------------------------------------------ regras do site
     def permitido(self, url: str) -> bool:
+        """Consulta o robots.txt do site. Usa o Protego, que entende curingas (* e $) do jeito do
+        Google em qualquer versão do Python (o urllib.robotparser do 3.12 ignora os curingas)."""
         if os.environ.get("HV_IGNORAR_ROBOTS") == "1":
             return True
         p = urlparse(url)
         base = f"{p.scheme}://{p.netloc}"
         if base not in self._robots:
-            rp = robotparser.RobotFileParser()
+            rp = None
             try:
                 r = self.s.get(base + "/robots.txt", timeout=15)
-                if r.status_code >= 400:
-                    rp = None  # sem robots.txt: tudo permitido
-                else:
-                    rp.parse(r.text.splitlines())
+                if r.status_code < 400:
+                    rp = Protego.parse(r.text)
+                    atraso = rp.crawl_delay(ROBO)
+                    if atraso:
+                        self._atraso[p.netloc] = min(float(atraso), 30.0)
             except requests.RequestException:
-                rp = None
+                rp = None  # sem robots.txt acessível: tudo permitido
             self._robots[base] = rp
         rp = self._robots[base]
-        return True if rp is None else rp.can_fetch(UA, url)
+        return True if rp is None else rp.can_fetch(url, ROBO)
 
     def _esperar(self, host: str):
         with self._trava:
-            falta = self._ultimo.get(host, 0) + self.intervalo - time.monotonic()
+            falta = self._ultimo.get(host, 0) + max(self.intervalo, self._atraso.get(host, 0)) - time.monotonic()
             if falta > 0:
                 time.sleep(falta)
             self._ultimo[host] = time.monotonic()

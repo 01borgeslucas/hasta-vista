@@ -216,3 +216,13 @@ def test_descoberta_acha_leiloeiros_na_pagina_do_tribunal():
 
     achados = descobrir({"url_inicial": "https://www.trt5.jus.br/execucoes-leiloes/leiloes"}, http=HttpFalso())
     assert achados == {"nordesteleiloes.com.br", "jdleiloes.com.br", "patiorochaleiloes.com.br", "hastaleiloes.com.br"}
+
+
+def test_robots_entende_curingas():
+    from protego import Protego
+    from hasta.http import ROBO
+    rp = Protego.parse("User-agent: *\nDisallow: /*?pagina=\nDisallow: /ajax-lote*\nCrawl-delay: 3\n")
+    assert not rp.can_fetch("https://x.com.br/imoveis?pagina=2", ROBO)
+    assert not rp.can_fetch("https://x.com.br/ajax-lote?id=1", ROBO)
+    assert rp.can_fetch("https://x.com.br/imoveis/sp", ROBO)
+    assert rp.crawl_delay(ROBO) == 3
