@@ -1,0 +1,6 @@
+{
+  "conector": "generico",
+  "tempo_max_s": 2400,
+  "max_detalhes": 450,
+  "nota": "Muitos imóveis (362 numa coleta local); páginas de detalhe lentas: mais tempo por coleta."
+}
