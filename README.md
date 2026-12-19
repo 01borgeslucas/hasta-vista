@@ -12,7 +12,7 @@ O diferencial está nas fontes. O ponto de partida é a lista oficial de leiloei
 | Bancos, governo e plataformas (curadoria, incluindo a planilha de bancos e órgãos) | **33** |
 | Tribunais (TJDFT, Exe-PJe dos 24 TRTs, páginas de leilão dos TJs e TRFs) | **66** fontes de 57 tribunais |
 
-O detalhe está em `sources/cobertura.md` e a lista completa em `sources/registry.csv`, que abre no Excel. A planilha original fica em `sources/planilha/`. Ela traz telefones e e-mails, por isso está no `.gitignore`: não suba para um repositório público.
+O detalhe está em `sources/cobertura.md` e a lista completa em `sources/registry.csv`, que abre no Excel. A lista de fontes **não aparece no site** (decisão do dono do projeto): o site mostra só os totais. A planilha original fica em `sources/planilha/`. Ela traz telefones e e-mails, por isso está no `.gitignore`: não suba para um repositório público.
 
 ---
 

@@ -1,4 +1,4 @@
-/* Hasta Vista — app do site (sem build). Lê data/lotes.json, data/fontes.json e data/stats.json. */
+/* Hasta Vista — app do site (sem build). Lê data/lotes.json e data/stats.json. */
 {
 const CONFIG = {
   contato: "",                // e-mail público de contato (preencha antes de publicar)
@@ -326,7 +326,7 @@ TELAS.inicio = () => {
       <div><p class="rotulo" style="color:inherit;opacity:.8">O diferencial</p>
         <h2>Os leilões que ninguém está mostrando.</h2>
         <p>Juntamos a lista oficial de leiloeiros das Juntas Comerciais com os sites de bancos, PGFN, SPU (imóveis da União), Terracap e as agendas oficiais dos tribunais. Dos ${nf0.format(fontesN.planilha)} sites de leiloeiros da lista oficial, ${nf0.format(fontesN.novas)} não estão entre as fontes de um dos principais agregadores do mercado, que acompanha ${nf0.format(fontesN.concorrente)} sites. O Hasta Vista vai buscar em todos, todos os dias.</p>
-        <a class="botao" href="#fontes">Ver as ${nf0.format(fontesN.total)} fontes</a></div>
+        </div>
       <div class="barras">
         ${[["Fontes monitoradas pelo Hasta Vista", fontesN.total], ["Sites acompanhados por um dos principais agregadores", fontesN.concorrente], ["Leiloeiros da lista oficial fora desse agregador", fontesN.novas]].map(([r, v]) => `<div class="b"><span>${esc(r)}: <b>${nf0.format(v)}</b></span><div><i style="width:${Math.round(v / fontesN.total * 100)}%"></i></div></div>`).join("")}
       </div>
@@ -363,7 +363,7 @@ const SELECOES = [
 ];
 const FAQ = [
   ["O Hasta Vista realiza os leilões?", "Não. Somos um buscador: reunimos os anúncios publicados por leiloeiros oficiais, bancos, órgãos públicos e tribunais. O lance, o cadastro e o pagamento acontecem sempre no site de quem conduz a venda, e o edital de lá é o que vale."],
-  ["De onde vêm os imóveis?", "Dos sites de origem: Caixa, bancos (Itaú, Santander, Bradesco, Banco do Brasil, Inter, BRB e outros), PGFN, SPU/VendasGov, Terracap, tribunais (LeiloJus do TJDFT, Exe-PJe dos TRTs, Justiça Federal) e cerca de mil sites de leiloeiros. A lista completa, com a situação de cada fonte, está na página Fontes."],
+  ["De onde vêm os imóveis?", "Dos sites de origem: Caixa, bancos (Itaú, Santander, Bradesco, Banco do Brasil, Inter, BRB e outros), PGFN, SPU/VendasGov, Terracap, tribunais (LeiloJus do TJDFT, Exe-PJe dos TRTs, Justiça Federal) e cerca de mil sites de leiloeiros."],
   ["Com que frequência os dados são atualizados?", "A coleta roda todos os dias. Cada imóvel mostra a fonte e a data em que foi visto. Antes de agir, confira o anúncio e os documentos atuais no site de origem."],
   ["O desconto mostrado é sobre o preço de mercado?", "Não. O desconto é calculado sobre a avaliação informada no anúncio; quando não há avaliação, sobre o valor do 1º leilão. Valor de mercado é outra coisa: compare com vendas na região antes de decidir."],
   ["Quem paga IPTU e condomínio atrasados?", "Depende do edital. Na Caixa, a regra vem no anúncio (às vezes o banco paga acima de 10% da avaliação). Em leilões judiciais, em geral os débitos de IPTU se sub-rogam no preço (art. 130 do CTN), mas condomínio pode ficar com o arrematante. Leia o edital."],
@@ -415,7 +415,7 @@ TELAS.imoveis = () => {
       <p class="dica">Só se aplica a imóveis da Caixa (regras do próprio anúncio).</p></div>
     <div class="grupo"><span class="rotulo">Banco / comitente</span><p class="mini">Mostrar só</p>${bancosTodos.map(b => op("bancosSo", b, b, fBanco.get(b) || 0, F.bancosSo.includes(b))).join("") || '<p class="dica">Nenhum banco identificado nestes resultados.</p>'}
       <p class="mini" style="margin-top:8px">Ocultar</p>${bancosTodos.map(b => op("bancosOcultar", b, b, "", F.bancosOcultar.includes(b))).join("")}</div>
-    <div class="grupo"><span class="rotulo">Leiloeiro / fonte</span><div class="lista-busca">${[...new Set([...fFonte.keys(), ...F.fontes])].sort((a, b) => (fFonte.get(b) || 0) - (fFonte.get(a) || 0)).map(d => op("fontes", d, HV.nomeFonte(d), fFonte.get(d) || 0, F.fontes.includes(d))).join("")}</div></div>
+    <div class="grupo"><span class="rotulo">Leiloeiro</span><div class="lista-busca">${[...new Set([...fFonte.keys(), ...F.fontes])].sort((a, b) => (fFonte.get(b) || 0) - (fFonte.get(a) || 0)).map(d => op("fontes", d, HV.nomeFonte(d), fFonte.get(d) || 0, F.fontes.includes(d))).join("")}</div></div>
     <div class="grupo">${troca("encerrados", "Mostrar encerrados")}${troca("descartados", "Mostrar descartados")}</div>
   </aside>
   <section aria-label="Resultados">
@@ -713,50 +713,13 @@ TELAS.favoritos = () => {
 };
 
 // ------------------------------------------------------------------ fontes
-TELAS.fontes = async () => {
-  if (!HV.fontes) { app().innerHTML = `<div class="carregando">Carregando as fontes…</div>`; HV.fontes = await baixarJSON("data/fontes.json"); }
-  const cont = new Map(); HV.lotes.forEach(o => cont.set(o.fonteDom, (cont.get(o.fonteDom) || 0) + 1));
-  const fs = HV.fontes; let filtro = { q: "", tipo: "", status: "", uf: "", novo: false }, pg = 1;
-  const STATUS = { ativo: "Ativa", sem_lotes_agora: "Sem lotes agora", a_validar: "A validar", a_coletar: "A coletar", descoberta: "Descoberta de leiloeiros", referencia: "Só referência", bloqueada: "Bloqueada", erro: "Com erro", fora_do_ar: "Fora do ar" };
-  const TIPO = { leiloeiro: "Leiloeiro", plataforma: "Plataforma", banco: "Banco", governo: "Governo", tribunal: "Tribunal", outro: "Outro", agregador: "Agregador (concorrente)" };
-  const desenhar = () => {
-    const l = fs.filter(f => (!filtro.q || norm(f.dominio + " " + (f.nome || "") + " " + (f.leiloeiros || "")).includes(norm(filtro.q))) && (!filtro.tipo || f.tipo === filtro.tipo) && (!filtro.status || f.status === filtro.status) && (!filtro.uf || (f.ufs || "").includes(filtro.uf) || f.ufs === "BR") && (!filtro.novo || (/planilha/.test(f.origem || "") && !f.no_leilaoaqui && f.tipo === "leiloeiro")));
-    const pags = Math.max(1, Math.ceil(l.length / 50)); pg = Math.min(pg, pags);
-    $("#tab-fontes").innerHTML = `<table class="tab stack"><thead><tr><th>Site</th><th>Fonte / leiloeiros</th><th>UFs</th><th>Tipo</th><th>Situação</th><th class="num">Lotes na base</th></tr></thead><tbody>${l.slice((pg - 1) * 50, pg * 50).map(f => `<tr><td><a href="https://${esc(f.dominio)}" target="_blank" rel="noopener">${esc(f.dominio)}</a> ${/planilha/.test(f.origem || "") && !f.no_leilaoaqui && f.tipo === "leiloeiro" ? '<span class="marca-novo" title="Não consta das fontes de um dos principais agregadores">Novo</span>' : ""}</td><td><b>${esc(f.marca || "")}</b>${f.nome && f.nome !== f.marca ? `<br><span class="mini mudo">${esc(f.nome.slice(0, 80))}</span>` : ""}</td><td>${esc(f.ufs === "BR" ? "Brasil" : (f.ufs || "—").replace(/,/g, ", "))}</td><td>${esc(TIPO[f.tipo] || f.tipo)}</td><td>${esc(STATUS[f.status] || f.status)}${f.requer_ip_br ? " · IP do Brasil" : ""}</td><td class="num">${cont.get(f.dominio) || "—"}</td></tr>`).join("")}</tbody></table>
-      <nav class="paginas"><span class="mudo">${plural(l.length, "fonte")} · página ${pg} de ${pags}</span>${pg > 1 ? `<button class="botao claro fino" data-pgf="${pg - 1}">Anterior</button>` : ""}${pg < pags ? `<button class="botao claro fino" data-pgf="${pg + 1}">Próxima</button>` : ""}</nav>`;
-    $$("[data-pgf]").forEach(b => b.onclick = () => { pg = +b.dataset.pgf; desenhar(); });
-  };
-  const n = s => fs.filter(s).length;
-  app().innerHTML = `<div class="envolve"><div class="resumo-busca"><h1>Fontes monitoradas</h1>
-    <p>Cada imóvel vem de um destes sites. A base junta a lista oficial de leiloeiros das Juntas Comerciais (as duas abas da planilha), os sites acompanhados por outros buscadores, e bancos, governo e tribunais. "A validar" são sites que o robô ainda vai visitar para confirmar se estão no ar e se publicam imóveis.</p></div>
-    <div class="kpis"><div><b>${nf0.format(fs.length)}</b><span>fontes no total</span></div><div><b>${nf0.format(n(f => f.status === "ativo"))}</b><span>ativas com leilões</span></div>
-      <div><b>${nf0.format(n(f => /planilha/.test(f.origem || "") && !f.no_leilaoaqui && f.tipo === "leiloeiro"))}</b><span>leiloeiros da lista oficial fora de um dos principais agregadores</span></div><div><b>${nf0.format(n(f => ["banco", "governo", "tribunal", "plataforma"].includes(f.tipo)))}</b><span>bancos, governo, tribunais e plataformas</span></div>
-      <div><b>${nf0.format(n(f => f.status === "a_validar"))}</b><span>a validar pelo robô</span></div></div>
-    <div class="filtros-linha"><input id="ff-q" placeholder="Buscar site ou leiloeiro" aria-label="Buscar fonte">
-      <select id="ff-tipo" aria-label="Tipo"><option value="">Todos os tipos</option>${Object.entries(TIPO).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
-      <select id="ff-status" aria-label="Situação"><option value="">Todas as situações</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
-      <select id="ff-uf" aria-label="UF"><option value="">Todas as UFs</option>${Object.keys(UF_NOMES).map(u => `<option>${u}</option>`).join("")}</select>
-      <label class="troca" style="gap:10px">Só as novas<input type="checkbox" id="ff-novo"></label></div>
-    <div id="tab-fontes" class="scroll"></div>
-    <section class="tribunais" id="tribunais"><h2>Leilões nos tribunais</h2>
-      <p class="mudo">Onde cada tribunal publica os seus leilões e como isso entra no Hasta Vista. A agenda do TJDFT (LeiloJus) e a consulta de leilões do Exe-PJe, usada pelos 24 TRTs, trazem os bens direto do tribunal. Nos demais, a página do tribunal lista os leiloeiros credenciados, e o robô acrescenta os sites deles às fontes.</p>
-      <div id="tab-trib" class="scroll"><div class="carregando">Carregando…</div></div></section></div>`;
-  baixarJSON("data/tribunais.json").then(ts => {
-    const COMO = { leilojus: "Agenda oficial, bem a bem", exe_pje: "Consulta de leilões do Exe-PJe (coletada no Brasil)", descoberta: "Lista de leiloeiros → sites viram fontes", generico: "Portal de leilões do tribunal" };
-    const RAMO = { trabalho: "Trabalho", estadual: "Estadual", federal: "Federal" };
-    $("#tab-trib").innerHTML = `<table class="tab stack"><thead><tr><th>Tribunal</th><th>Justiça</th><th>UF</th><th>Página de leilões</th><th>Como entra</th><th>Situação</th></tr></thead><tbody>${ts.map(t => `<tr><td><b>${esc(t.sigla)}</b><br><span class="mini mudo">${esc(t.nome)}</span></td><td>${esc(RAMO[t.ramo] || t.ramo)}</td><td>${esc(t.uf.replace(/ /g, ", "))}</td><td>${t.pagina_leiloes ? `<a href="${esc(t.pagina_leiloes)}" target="_blank" rel="noopener">${esc(t.pagina_leiloes.replace(/^https?:\/\//, "").slice(0, 48))}</a>` : `<span class="mudo">a localizar no site ${esc(t.site)}</span>`}${t.notas ? `<br><span class="mini mudo">${esc(t.notas.slice(0, 140))}</span>` : ""}</td><td>${esc(COMO[t.conector] || t.conector)}</td><td>${t.situacao === "verificado" ? "Verificada" : "A verificar"}</td></tr>`).join("")}</tbody></table>`;
-  }).catch(() => { $("#tab-trib").innerHTML = `<p class="mudo">Levantamento indisponível.</p>`; });
-  $("#ff-q").oninput = e => { filtro.q = e.target.value; pg = 1; desenhar(); };
-  for (const k of ["tipo", "status", "uf"]) $("#ff-" + k).onchange = e => { filtro[k] = e.target.value; pg = 1; desenhar(); };
-  $("#ff-novo").onchange = e => { filtro.novo = e.target.checked; pg = 1; desenhar(); };
-  desenhar();
-};
+TELAS.fontes = () => { location.hash = "#inicio"; };  // a lista de fontes não é pública
 
 // ------------------------------------------------------------------ páginas de texto
 TELAS.leiloeiros = () => {
   app().innerHTML = `<div class="envolve pagina-texto"><h1>Para leiloeiros</h1>
   <p>O Hasta Vista mostra os imóveis do seu site para quem procura em todo o Brasil e manda o interessado direto para a página do lote, onde ele se cadastra e dá o lance. Não cobramos para listar.</p>
-  <h2>Seu site provavelmente já está aqui</h2><p>Monitoramos a lista oficial de leiloeiros das Juntas Comerciais. Procure seu domínio na página <a href="#fontes">Fontes</a>. Se estiver como "a validar", o robô ainda vai visitá-lo.</p>
+  <h2>Seu site provavelmente já está aqui</h2><p>Monitoramos a lista oficial de leiloeiros das Juntas Comerciais e visitamos os sites todos os dias. Se os seus imóveis ainda não aparecem, envie seus lotes no formato abaixo.</p>
   <h2>Entre mais rápido com um arquivo de lotes (feed)</h2>
   <p>Publique um endereço fixo com seus lotes abertos em JSON (ou CSV com as mesmas colunas). O robô lê esse endereço todos os dias: os dados chegam completos, sem depender da leitura das páginas.</p>
   <pre>{
@@ -790,7 +753,7 @@ TELAS.sobre = () => {
   const st = HV.stats;
   app().innerHTML = `<div class="envolve pagina-texto"><h1>Como funciona a coleta</h1>
   <p>O Hasta Vista é um serviço de pesquisa. Não conduzimos leilões nem recebemos lances ou pagamentos.</p>
-  <h2>De onde vêm os dados</h2><p>Todo dia um robô visita as fontes da página <a href="#fontes">Fontes</a>: as listas oficiais da Caixa por estado, as vitrines dos bancos (Itaú, Santander, Bradesco, Banco do Brasil, Inter, BRB), a PGFN, o VendasGov da SPU, a Terracap, a agenda oficial do TJDFT (LeiloJus), a consulta de leilões do Exe-PJe dos TRTs, os editais da Justiça Federal e os sites de leiloeiros. Para cada site, o robô usa um conector específico quando existe; para a cauda longa de pequenos leiloeiros, um leitor genérico reconhece a página do lote e extrai preço, praças, endereço e documentos.</p>
+  <h2>De onde vêm os dados</h2><p>Todo dia um robô visita as fontes: as listas oficiais da Caixa por estado, as vitrines dos bancos (Itaú, Santander, Bradesco, Banco do Brasil, Inter, BRB), a PGFN, o VendasGov da SPU, a Terracap, a agenda oficial do TJDFT (LeiloJus), a consulta de leilões do Exe-PJe dos TRTs, os editais da Justiça Federal e os sites de leiloeiros. Para cada site, o robô usa um conector específico quando existe; para a cauda longa de pequenos leiloeiros, um leitor genérico reconhece a página do lote e extrai preço, praças, endereço e documentos.</p>
   <p>Os anúncios, valores e documentos são os publicados na origem. O botão do leiloeiro leva ao anúncio original. Se um mesmo imóvel aparece em duas fontes (por exemplo, na vitrine do banco e no site do leiloeiro), juntamos os dois.</p>
   <h2>Atualização e limites</h2><p>A frequência e a disponibilidade variam por site; uma mudança pode aparecer primeiro na origem. Confira sempre o edital atual antes de agir. Endereços sem número aparecem no mapa pelo centro da cidade.</p>
   ${HV.meta.amostra ? `<h2>Esta versão</h2><p>Esta é uma prévia com uma amostra real de ${nf0.format(st.lotes)} imóveis coletados em ${dataBR(new Date(st.gerado_em))} de ${st.fontes_com_lotes} fontes. Com a coleta diária ligada, a base passa a ter todos os imóveis de todas as fontes.</p>` : ""}</div>`;
@@ -813,9 +776,7 @@ async function iniciar() {
     const d = await baixarJSON("data/lotes.json", n => { $("#prog-txt").textContent = (n / 1048576).toFixed(1) + " MB"; $("#prog").style.width = Math.min(95, n / 300000) + "%"; });
     HV.meta = d; HV.lotes = decodificar(d); HV.lotes.forEach(o => HV.porId.set(o.id, o));
     HV.stats = await baixarJSON("data/stats.json").catch(() => ({}));
-    const fontesResumo = await baixarJSON("data/fontes.json").catch(() => []); HV.fontes = fontesResumo;
-    const pl = fontesResumo.filter(f => /planilha/.test(f.origem || ""));
-    HV.statsFontes = { total: fontesResumo.length, planilha: pl.length, novas: pl.filter(f => !f.no_leilaoaqui && f.tipo === "leiloeiro").length, concorrente: fontesResumo.filter(f => /leilaoaqui/.test(f.origem || "")).length };
+    HV.statsFontes = Object.assign({ total: 0, planilha: 0, novas: 0, concorrente: 0 }, HV.stats.fontes || {});
     HV.nomeFonte = dom => d.fontes.find(f => f.dominio === dom)?.nome || dom;
     const vistas = new Map(); HV.lotes.forEach(o => { if (o.cidade) vistas.set(o.cidade + "/" + o.uf, { cidade: o.cidade, uf: o.uf, chave: norm(o.cidade) }); });
     HV.cidades = [...vistas.values()].sort((a, b) => a.cidade.localeCompare(b.cidade));

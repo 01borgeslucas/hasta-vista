@@ -96,3 +96,46 @@ def cidade_uf_do_titulo(titulo: str) -> tuple[str | None, str | None]:
         cidade = re.split(r"\s+-\s+|\s+em\s+|,\s*", m.group(1))[-1].strip()
         return cidade, m.group(2)
     return None, None
+
+
+# ---------------------------------------------------------------- onde fica o imóvel
+_UFS = "AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO"
+_PALAVRA = r"[A-ZÀ-Ú][a-zà-úA-ZÀ-Ú'’.]*"
+_CIDADE_UF = re.compile(rf"((?:{_PALAVRA}|d[aeo]s?)(?:[ -](?:{_PALAVRA}|d[aeo]s?)){{0,5}})\s*(?:/|\s-\s|-|\(|,\s*)\s*({_UFS})\b\)?")
+_ROTULADA = re.compile(rf"(?:munic[íi]pio|cidade|comarca|localizad[oa]\s+em|situad[oa]\s+em)\s+(?:de\s+|da\s+|do\s+)?((?:{_PALAVRA}|d[aeo]s?)(?:\s(?:{_PALAVRA}|d[aeo]s?)){{0,4}})", re.I)
+# Faixas de CEP por estado (as iniciais dos Correios); útil quando o texto só traz o CEP.
+_CEP_UF = [((1000, 19999), "SP"), ((20000, 28999), "RJ"), ((29000, 29999), "ES"), ((30000, 39999), "MG"), ((40000, 48999), "BA"),
+           ((49000, 49999), "SE"), ((50000, 56999), "PE"), ((57000, 57999), "AL"), ((58000, 58999), "PB"), ((59000, 59999), "RN"),
+           ((60000, 63999), "CE"), ((64000, 64999), "PI"), ((65000, 65999), "MA"), ((66000, 68899), "PA"), ((68900, 68999), "AP"),
+           ((69000, 69299), "AM"), ((69300, 69399), "RR"), ((69400, 69899), "AM"), ((69900, 69999), "AC"), ((70000, 72799), "DF"),
+           ((72800, 72999), "GO"), ((73000, 73699), "DF"), ((73700, 76799), "GO"), ((76800, 76999), "RO"), ((77000, 77999), "TO"),
+           ((78000, 78899), "MT"), ((79000, 79999), "MS"), ((80000, 87999), "PR"), ((88000, 89999), "SC"), ((90000, 99999), "RS")]
+
+
+def uf_do_cep(texto: str) -> str | None:
+    m = re.search(r"\bCEP[:\s]*(\d{2})\.?(\d{3})-?\d{3}\b", texto or "", re.I) or re.search(r"\b(\d{2})\.?(\d{3})-\d{3}\b", texto or "")
+    if not m:
+        return None
+    n = int(m.group(1) + m.group(2))
+    return next((uf for (a, b), uf in _CEP_UF if a <= n <= b), None)
+
+
+def local_do_texto(texto: str, uf: str | None = None) -> tuple[str | None, str | None]:
+    """Acha cidade e UF num texto qualquer, aceitando só municípios que existem (IBGE)."""
+    from ..geo import municipio
+    t = re.sub(r"\s+", " ", texto or "")
+    for m in _CIDADE_UF.finditer(t):
+        palavras = m.group(1).split()
+        for i in range(len(palavras)):  # "Casa no bairro Centro em Feira de Santana/BA" → tenta do fim para o começo
+            cand = " ".join(palavras[i:])
+            if cand[:1].islower():
+                continue
+            if (mu := municipio(m.group(2), cand)):
+                return mu["nome"], mu["uf"]
+    uf = uf or uf_do_cep(t)
+    for m in _ROTULADA.finditer(t):
+        palavras = m.group(1).split()
+        for j in range(len(palavras), 0, -1):
+            if (mu := municipio(uf, " ".join(palavras[:j]))):
+                return mu["nome"], mu["uf"]
+    return None, uf

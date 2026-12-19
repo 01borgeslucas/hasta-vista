@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-18T18:23-03:00",
+ "gerado_em": "2026-12-18T18:26-03:00",
  "lotes": 149,
  "fontes_com_lotes": 8,
  "fontes_monitoradas": 1079,
@@ -56,5 +56,12 @@
   "leiloesjudiciais.com.br": 19,
   "superbid.net": 1,
   "leilojus.tjdft.jus.br": 15
+ },
+ "fontes": {
+  "total": 1079,
+  "planilha": 895,
+  "novas": 471,
+  "concorrente": 426,
+  "tribunais": 66
  }
 }

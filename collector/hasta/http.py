@@ -27,6 +27,8 @@ UA = os.environ.get(
     "HV_USER_AGENT",
     "Mozilla/5.0 (compatible; HastaVistaBot/1.0; agregador de leiloes de imoveis; +https://github.com/hasta-vista)",
 )
+# Navegadores abertos ao mesmo tempo (cada Chromium pesa ~300 MB; a máquina da coleta é pequena).
+_NAVEGADORES = threading.BoundedSemaphore(int(os.environ.get("HV_NAVEGADORES", "3")))
 CACHE = Path(os.environ.get("HV_CACHE", Path(__file__).resolve().parents[1] / ".cache" / "http"))
 
 
@@ -92,6 +94,12 @@ class Http:
 
     # ------------------------------------------------------------------ pedidos
     def get(self, url: str, params: dict | None = None, json_: bool = False, cache: bool = True, **kw):
+        if url.startswith("http://"):
+            # quase todos os sites atendem em https; tenta primeiro assim e só cai para http se falhar
+            try:
+                return self.get("https://" + url[7:], params, json_, cache, **kw)
+            except (requests.exceptions.SSLError, requests.exceptions.ConnectionError):
+                pass
         req = requests.Request("GET", url, params=params).prepare()
         alvo = req.url
         arq = self._arq_cache(alvo)
@@ -148,6 +156,10 @@ class Http:
         if not self.permitido(url):
             raise Bloqueado(f"robots.txt não permite {url}")
         import re as _re
+        with _NAVEGADORES:
+            return self._capturar(url, arq, esperar_ms, clicar, rolar, max_json, _re)
+
+    def _capturar(self, url, arq, esperar_ms, clicar, rolar, max_json, _re) -> dict:
         nav = self._abrir_navegador()
         self._esperar(urlparse(url).netloc)
         pg = nav.new_page(user_agent=UA, locale="pt-BR")
@@ -186,3 +198,4 @@ class Http:
         if self._navegador:
             self._navegador.close()
             self._pw.stop()
+            self._navegador = None

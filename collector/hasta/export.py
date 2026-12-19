@@ -121,23 +121,22 @@ def exportar(lotes: list[Lote], fontes: list[dict], destino: Path, amostra: bool
 
 
 def exportar_fontes(fontes: list[dict], destino: Path) -> None:
-    destino.mkdir(parents=True, exist_ok=True)
-    publicos = ["dominio", "nome", "marca", "tipo", "ufs", "origem", "no_leilaoaqui", "lotes_leilaoaqui",
-                "no_leilaoimovel", "status", "plataforma", "requer_ip_br", "leiloeiros", "ultima_coleta", "lotes_coletados"]
-    enxuto = [{k: f.get(k) for k in publicos} for f in fontes]
-    (destino / "fontes.json").write_text(json.dumps(enxuto, ensure_ascii=False, separators=(",", ":")))
-    exportar_tribunais(destino)
-
-
-def exportar_tribunais(destino: Path) -> None:
-    """Levantamento dos tribunais (sources/tribunais.csv) para a página Fontes."""
-    import csv
-    arq = Path(__file__).resolve().parents[2] / "sources" / "tribunais.csv"
-    if arq.exists():
-        with open(arq, encoding="utf-8") as f:
-            linhas = [{k: r[k] for k in ("sigla", "nome", "ramo", "uf", "site", "pagina_leiloes", "conector", "situacao", "notas")}
-                      for r in csv.DictReader(f)]
-        (destino / "tribunais.json").write_text(json.dumps(linhas, ensure_ascii=False, separators=(",", ":")))
+    """A lista de fontes não vai para o site (decisão do dono): só os totais, em stats.json.
+    A lista completa fica em sources/registry.csv, no repositório."""
+    planilha = [f for f in fontes if "planilha" in (f.get("origem") or "")]
+    resumo = {
+        "total": len(fontes),
+        "planilha": len(planilha),
+        "novas": sum(1 for f in planilha if not f.get("no_leilaoaqui") and f.get("tipo") == "leiloeiro"),
+        "concorrente": sum(1 for f in fontes if "leilaoaqui" in (f.get("origem") or "")),
+        "tribunais": sum(1 for f in fontes if f.get("tipo") == "tribunal"),
+    }
+    arq = destino / "stats.json"
+    stats = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    stats["fontes"] = resumo
+    arq.write_text(json.dumps(stats, ensure_ascii=False, indent=1))
+    for velho in ("fontes.json", "tribunais.json"):
+        (destino / velho).unlink(missing_ok=True)
 
 
 def planilha_csv(lotes: list[Lote], arq: Path) -> None:

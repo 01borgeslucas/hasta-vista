@@ -5,6 +5,7 @@ import re
 
 from . import geo
 from .models import Lote
+from .extract.texto import local_do_texto
 from .normalize import banco, banco_no_texto, bairro_do_titulo, dados_do_texto, modalidade, processo_cnj, tipo_imovel
 from .util import agora, chave, id_curto
 
@@ -44,8 +45,15 @@ def _df(lote: Lote) -> None:
 
 def finalizar(lote: Lote, categoria: str | None = None, modalidade_txt: str | None = None) -> Lote:
     lote.tipo = tipo_imovel(categoria or lote.tipo, lote.titulo)
+    if lote.tipo == "Outros" and lote.descricao:
+        lote.tipo = tipo_imovel(None, lote.descricao[:240])
     lote.modalidade = modalidade(modalidade_txt or lote.modalidade, lote.fonte) or lote.modalidade
     lote.banco = lote.banco or banco(lote.comitente) or banco_no_texto(" ".join(filter(None, (lote.titulo, lote.descricao))))
+    if not (lote.uf and geo.municipio(lote.uf, lote.cidade)):
+        # cidade ausente ou não reconhecida: procura no título, no endereço e na descrição
+        c, u = local_do_texto(" . ".join(filter(None, (lote.titulo, lote.endereco, (lote.descricao or "")[:1500]))), lote.uf)
+        if c or (u and not lote.uf):
+            lote.cidade, lote.uf = c or lote.cidade, u or lote.uf
     _df(lote)
     lote.cidade = geo.nome_oficial(lote.uf, lote.cidade) or lote.cidade
     if not lote.bairro:

@@ -19,6 +19,7 @@ from ..models import Lote, Praca
 from ..normalize import tipo_imovel
 from ..util import area_m2, chave, data_hora, uf_de
 from .base import Conector
+from .spa_json import achar_listas, lote_do_item
 
 _MENU_IMOVEIS = re.compile(r"im[óo]ve(l|is)|imovei|real-estate|categoria[s]?/imov|tipo=imov|segmento=imov", re.I)
 _NAO_IMOVEL = re.compile(r"\b(ve[íi]culos?|carros?|motos?|caminh[õo]es|caminh[ãa]o|[ôo]nibus|trator|m[áa]quinas?|sucata|semoventes?|bovinos|equipamentos?|eletr[ôo]nicos?|celular|notebook|joias?)\b", re.I)
@@ -72,8 +73,15 @@ class Generico(Conector):
             u = urljoin(inicio, a["href"])
             if _MENU_IMOVEIS.search(rot) and urlparse(u).netloc.replace("www.", "") == self.dominio.replace("www.", ""):
                 achadas.append(u.split("#")[0])
-        achadas = list(dict.fromkeys(achadas))[:4]
-        return achadas or [inicio]
+        achadas = list(dict.fromkeys(achadas))
+        # Se os "menus" achados têm todos o mesmo formato com número (/lance/2434, /lance/2435…),
+        # são lotes da página inicial, não menus: a listagem é a própria página inicial.
+        formatos = {}
+        for u in achadas:
+            formatos[paginas.formato(u)] = formatos.get(paginas.formato(u), 0) + 1
+        if achadas and max(formatos.values()) >= 2 and "#" in max(formatos, key=formatos.get):
+            return [inicio]
+        return achadas[:4] or [inicio]
 
     def coletar(self) -> Iterator[Lote]:
         max_pag = self.perfil.get("max_paginas", self.opcoes.get("max_paginas", 25))
@@ -98,6 +106,33 @@ class Generico(Conector):
                 doc = paginas.sopa(html)
                 padrao = self.perfil.get("padrao_lote")
                 lotes = paginas.links_por_padrao(doc, url, padrao) if padrao else paginas.links_de_lotes(doc, url)
+                if not lotes and not self.perfil.get("renderizar") and self.perfil.get("renderizar_se_vazio", True):
+                    # Nada no HTML estático: muitos sites carregam os lotes depois, por JavaScript.
+                    # Abre no navegador, procura os links de novo e, se não houver, lê a API que a página chamou.
+                    try:
+                        cap = self.http.capturar(url, esperar_ms=4500, rolar=2)
+                    except Exception as e:  # noqa: BLE001
+                        self.avisar(f"navegador falhou em {url}: {e}")
+                        cap = None
+                    if cap:
+                        doc = paginas.sopa(cap["html"])
+                        lotes = paginas.links_por_padrao(doc, url, padrao) if padrao else paginas.links_de_lotes(doc, url)
+                        if lotes:
+                            self.perfil["renderizar"] = True
+                            self.avisar("lotes só aparecem com JavaScript; usando navegador")
+                        else:
+                            achou = 0
+                            for j in cap["jsons"]:
+                                for lista_json in achar_listas(j["dados"]):
+                                    for item in lista_json:
+                                        l = lote_do_item(item, self.dominio, url, {"so_imoveis": True, **self.perfil})
+                                        if l and l.url not in vistos:
+                                            vistos.add(l.url)
+                                            achou += 1
+                                            yield l
+                            if achou:
+                                self.avisar(f"{achou} lotes lidos da API da página: "
+                                            + ", ".join(dict.fromkeys(urlparse(j['url']).path for j in cap["jsons"][:4])))
                 cartoes = paginas.cartoes(doc, url, lotes)
                 novos = 0
                 for u in lotes:
