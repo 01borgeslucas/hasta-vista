@@ -124,7 +124,8 @@ Para um white-label Superbid Exchange com portal próprio: `{"conector": "superb
 
 ## Cuidados
 
-- **Ritmo e regras dos sites.** Respeitamos o `robots.txt`, fazemos 1 pedido a cada 1,5 s por site e o robô se identifica. Fontes que bloqueiam o robô ficam marcadas como `bloqueada` no registro. Para elas, o caminho é a parceria (feed).
+- **Ritmo e regras dos sites.** Respeitamos o `robots.txt` (com curingas e `Crawl-delay`, via Protego), inclusive nas chamadas que a página faz quando aberta no navegador. Fazemos 1 pedido a cada 1,5 s por site e o robô se identifica (`HastaVistaBot`). Não contornamos verificações anti-robô (como a do Cloudflare): essas fontes ficam como `bloqueada` no registro, e o caminho é a parceria (feed) ou o leiloeiro liberar o robô.
+- **Casos conhecidos.** O Portal Zuk proíbe no `robots.txt` o endereço que carrega a lista completa (`/ajax-lote*`), por isso entram só os imóveis da primeira página. A Leilões Judiciais proíbe a paginação (`?pagina=`); lemos a primeira página de cada UF e de cada tipo de imóvel, o que o `robots.txt` permite. Os sites da plataforma vLance (Álvaro, Deonízia e outros) são clientes da Leilões Judiciais e chegam por ela.
 - **Dados pessoais (LGPD).** O site mostra dados do imóvel, valores, datas, comitente e nº do processo. Não guardamos nem exibimos nomes de devedores ou executados. Os nomes de leiloeiros vêm da lista pública das Juntas Comerciais.
 - **Aviso ao usuário.** O Hasta Vista não conduz leilões nem recebe lances ou pagamentos. O edital da origem é o que vale. O desconto é calculado sobre a avaliação ou sobre o 1º leilão, não sobre o valor de mercado.
 - **Termos de uso.** Alguns sites proíbem coleta automatizada nos termos de uso. Vale uma revisão jurídica da lista de fontes antes do lançamento comercial.
