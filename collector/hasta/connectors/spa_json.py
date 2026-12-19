@@ -28,7 +28,7 @@ from .base import Conector
 from .leilojus import e_imovel
 
 CHAVES = {
-    "titulo": ("titulo", "title", "nome", "name", "descricaoresumida", "resumo", "headline", "chamada", "apelido", "nomelote"),
+    "titulo": ("titulo", "title", "nome", "name", "descricaoresumida", "resumo", "headline", "chamada", "apelido", "nomelote", "nomeimovel"),
     "descricao": ("descricao", "description", "detalhes", "detalhe", "texto", "observacao", "observacoes", "descricaocompleta",
                   "descricaobem", "descricaolote"),
     "valor": ("lanceminimo", "valorlanceminimo", "lanceinicial", "valorinicial", "valorminimo", "valor", "preco", "price",
@@ -43,15 +43,15 @@ CHAVES = {
     "bairro": ("bairro", "neighborhood", "district"),
     "endereco": ("endereco", "logradouro", "address", "enderecocompleto", "localizacao"),
     "foto": ("foto", "imagem", "image", "thumbnail", "thumb", "urlimagem", "urlfoto", "fotoprincipal", "imagemprincipal",
-             "capa", "cover", "fotos", "imagens", "images"),
+             "capa", "cover", "fotos", "imagens", "images", "fotocapa"),
     "url": ("url", "link", "permalink", "urllote", "urldetalhe", "href", "urlpublica"),
     "id": ("id", "codigo", "idlote", "loteid", "code", "identificador", "slug", "idbem", "idimovel"),
     "categoria": ("categoria", "tipo", "category", "tipobem", "tipoimovel", "subcategoria", "segmento", "classe"),
     "processo": ("processo", "numeroprocesso", "nprocesso", "numerodoprocesso", "nrprocesso"),
-    "area": ("areaprivativa", "areautil", "areaconstruida", "areatotal", "area", "metragem", "areaterreno"),
+    "area": ("areaprivativa", "areautil", "areaconstruida", "areatotal", "area", "metragem", "areaterreno", "areastotalvalue"),
     "quartos": ("quartos", "dormitorios", "bedrooms", "qtdquartos"),
     "vagas": ("vagas", "vagasgaragem", "garagens", "qtdvagas"),
-    "comitente": ("comitente", "vendedor", "seller", "credor", "instituicao", "nomecomitente"),
+    "comitente": ("comitente", "vendedor", "seller", "credor", "instituicao", "nomecomitente", "vendedorname"),
 }
 _INDICE = {c: campo for campo, cs in CHAVES.items() for c in cs}
 
@@ -169,7 +169,7 @@ def lote_do_item(item: dict, fonte: str, base: str, perfil: dict) -> Lote | None
              vagas=inteiro(str(c["vagas"])) if c.get("vagas") else None,
              fotos=[urljoin(base, foto)] if isinstance(foto, str) and foto else [],
              id_origem=str(c.get("id")) if c.get("id") is not None else None)
-    return finalizar(l, categoria or None, extra.get("modalidade"))
+    return finalizar(l, categoria or None, perfil.get("modalidade") or extra.get("modalidade"))
 
 
 class SpaJson(Conector):
@@ -177,10 +177,11 @@ class SpaJson(Conector):
 
     def _de_api(self, modelo: str) -> Iterator[Lote]:
         vistos = set()
-        for pagina in range(int(self.perfil.get("pagina_inicial", 1)), int(self.perfil.get("max_paginas", 60)) + 1):
+        ini, passo = int(self.perfil.get("pagina_inicial", 1)), int(self.perfil.get("passo", 1))
+        for pagina in range(ini, int(self.perfil.get("max_paginas", 60)) + 1):
             if self.tempo_esgotado():
                 break
-            dados = self.http.get(modelo.format(pagina=pagina), json_=True)
+            dados = self.http.get(modelo.format(pagina=pagina, offset=(pagina - ini) * passo), json_=True)
             novos = 0
             for lista in achar_listas(dados):
                 for item in lista:

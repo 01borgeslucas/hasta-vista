@@ -1,0 +1,31 @@
+# Republica o site com os dados da última coleta (ramo "dados") sempre que o visual muda.
+# Assim, uma mudança em web/ vai ao ar em ~1 minuto, sem esperar a coleta diária.
+name: Publicar site
+on:
+  push:
+    branches: [main]
+    paths: ["web/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-site
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dados da última coleta
+        run: |
+          git fetch --depth 1 origin dados && git --work-tree=/tmp/dados checkout FETCH_HEAD -- . 2>/dev/null || mkdir -p /tmp/dados
+          for f in lotes.json stats.json hasta-vista-imoveis.csv; do [ -f "/tmp/dados/$f" ] && cp "/tmp/dados/$f" web/data/ || true; done
+          ls -la web/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web }
+      - uses: actions/deploy-pages@v4
