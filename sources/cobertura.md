@@ -1,15 +1,22 @@
 # Cobertura de fontes do Hasta Vista
 
-- Fontes no registro: **999**
+- Fontes no registro: **1080**
 - Sites da planilha (2 abas): **895**; já entre as fontes do Leilão Aqui: **330**; novos: **565** (dos quais 471 com cara de site de leilão).
-- Sites do Leilão Aqui fora da planilha (acrescentados): **92**
-- Curadoria (bancos, governo, tribunais, plataformas): **14**
+- Sites do Leilão Aqui fora da planilha (acrescentados): **91**
+- Curadoria (bancos, governo, tribunais, plataformas): **98**
 
 ## Situação
 
-- a_validar: 565
-- ativo: 377
-- sem_lotes_agora: 57
+- sem_lotes_agora: 339
+- bloqueada: 277
+- ativo: 194
+- erro: 135
+- fora_do_ar: 40
+- descoberta: 39
+- nao_parece_leilao: 24
+- a_coletar: 23
+- redireciona: 8
+- referencia: 1
 
 ## Novos sites de leiloeiros por UF (da planilha, fora do Leilão Aqui)
 
