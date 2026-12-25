@@ -1,0 +1,764 @@
+[
+ {
+  "dominio": "allianceleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 5.9,
+  "quando": "2026-12-25T13:36-03:00"
+ },
+ {
+  "dominio": "awleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 10.0,
+  "quando": "2026-12-25T13:36-03:00"
+ },
+ {
+  "dominio": "actleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 15.0,
+  "quando": "2026-12-25T13:36-03:00"
+ },
+ {
+  "dominio": "andraleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 16.4,
+  "quando": "2026-12-25T13:36-03:00"
+ },
+ {
+  "dominio": "blmleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 18.6,
+  "quando": "2026-12-25T13:36-03:00"
+ },
+ {
+  "dominio": "bertoncello.lel.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='bertoncello.lel.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='bertoncello.lel.br', port=443): Failed to resolve 'bertoncello.lel.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 18.8,
+  "quando": "2026-12-25T13:36-03:00"
+ },
+ {
+  "dominio": "alexandridis.leilao.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='alexandridis.leilao.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='alexandridis.leilao.br', port=443): Failed to resolve 'alexandridis.leilao.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 18.9,
+  "quando": "2026-12-25T13:36-03:00"
+ },
+ {
+  "dominio": "bartmannleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 23.5,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "brenolopesleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='brenolopesleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='brenolopesleiloes.com.br', port=443): Failed to resolve 'brenolopesleiloes.com.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 18.9,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "clademirleiloeiro.com.br",
+  "conector": "generico",
+  "lotes": 3,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 6.6,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "buaizleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 16.9,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "damianileiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 7.9,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "colossoleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 13.6,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "capitalleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='capitalleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='capitalleiloes.com.br', port=443): Failed to resolve 'capitalleiloes.com.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 19.0,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "diasleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 17.8,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "donizetteleiloes.leilao.br",
+  "conector": "generico",
+  "lotes": 11,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 17.5,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "albertomacedoleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 46.1,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "ericoleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='ericoleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='ericoleiloes.com.br', port=443): Failed to resolve 'ericoleiloes.com.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 18.9,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "deboramullerleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 28.5,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "fabiobarbosaleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 19.6,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "fbleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 14.8,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "edgarcarvalholeiloeiro.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 32.2,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "ggleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 14.3,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "casaverdeleiloes.com.br",
+  "conector": "generico",
+  "lotes": 4,
+  "erro": null,
+  "avisos": [
+   "navegador falhou em https://casaverdeleiloes.com.br/leilao/leilao-de-imovel-rural-330ha-e-216ha-17-12-2026-14-34-41/planilha: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://casaverdeleiloes.com.br/leilao/leilao-de-imovel-rural-330ha-e-216ha-17-12-2026-14-34-41/planilha\", waiting until \"domcontentloaded\"\n"
+  ],
+  "duracao_s": 51.5,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "cunhaleiloeiro.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 49.9,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "joelreisleiloes.com.br",
+  "conector": "generico",
+  "lotes": 3,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 11.2,
+  "quando": "2026-12-25T13:37-03:00"
+ },
+ {
+  "dominio": "hallalleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 22.3,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "ileiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 17.4,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "flexleiloes.com.br",
+  "conector": "generico",
+  "lotes": 27,
+  "erro": null,
+  "avisos": [
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20260702_25017_2892.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20260702_25017_2892.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20260626_7530_2897.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20260626_7530_2897.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20260710_49179_2909.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20260710_49179_2909.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20260921_98705_2953.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20260921_98705_2953.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20260924_60400_2965.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20260924_60400_2965.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20261007_37950_2970.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20261007_37950_2970.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20261113_49649_2978.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20261113_49649_2978.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20261104_2436_2990.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20261104_2436_2990.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20261127_98066_3003.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20261127_98066_3003.pdf/",
+   "detalhe falhou https://flexleiloes.com.br/categorias/1/arquivos/20261214_94869_3011.pdf: 404 Client Error: Not Found for url: https://www.flexleiloes.com.br/categorias/1/arquivos/20261214_94869_3011.pdf/"
+  ],
+  "duracao_s": 46.2,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "arrematabem.com.br",
+  "conector": "generico",
+  "lotes": 9,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 94.0,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "grupoleilo.com.br",
+  "conector": "generico",
+  "lotes": 4,
+  "erro": null,
+  "avisos": [
+   "lotes só aparecem com JavaScript; usando navegador"
+  ],
+  "duracao_s": 42.4,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "lancecertoleioloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='lancecertoleioloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='lancecertoleioloes.com.br', port=443): Failed to resolve 'lancecertoleioloes.com.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 18.8,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "leandroleiloes.lel.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='leandroleiloes.lel.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='leandroleiloes.lel.br', port=443): Failed to resolve 'leandroleiloes.lel.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 19.0,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "kriegerleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "SSLError: HTTPSConnectionPool(host='kriegerleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)')))",
+  "avisos": [],
+  "duracao_s": 21.0,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "leiloescostaesilva.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "HTTPError: 401 Client Error: Unauthorized for url: https://leiloescostaesilva.com.br/",
+  "avisos": [],
+  "duracao_s": 1.9,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "leiloeirobonatto.com",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 9.7,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "leiloesjudiciaisgo.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 12.0,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "leiloes.tjam.jus.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='leiloes.tjam.jus.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='leiloes.tjam.jus.br', port=443): Failed to resolve 'leiloes.tjam.jus.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 24.0,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "leiloesonlinems.com.br",
+  "conector": "generico",
+  "lotes": 13,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 23.0,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "liraleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 26.3,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "lubreleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='lubreleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='lubreleiloes.com.br', port=443): Failed to resolve 'lubreleiloes.com.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 19.8,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "lumussaleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 12.4,
+  "quando": "2026-12-25T13:38-03:00"
+ },
+ {
+  "dominio": "matogrossoleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 11.5,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "mariaclariceleiloes.com.br",
+  "conector": "generico",
+  "lotes": 5,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 13.8,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "fvleiloes.com.br",
+  "conector": "generico",
+  "lotes": 9,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 98.9,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "gracamedeirosleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='gracamedeirosleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='gracamedeirosleiloes.com.br', port=443): Failed to resolve 'gracamedeirosleiloes.com.br' ([Errno -3] Temporary failure in name resolution)\"))",
+  "avisos": [],
+  "duracao_s": 97.7,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "nortenordesteleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 11.4,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "milanileiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='milanileiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='milanileiloes.com.br', port=443): Failed to resolve 'milanileiloes.com.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 19.2,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "moreirapimenta.lel.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='moreirapimenta.lel.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='moreirapimenta.lel.br', port=443): Failed to resolve 'moreirapimenta.lel.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 19.0,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "nataliagirleiloeira.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='nataliagirleiloeira.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='nataliagirleiloeira.com.br', port=443): Failed to resolve 'nataliagirleiloeira.com.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 20.1,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "omcleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 6.0,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "leilojus.tjdft.jus.br",
+  "conector": "leilojus",
+  "lotes": 170,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 68.3,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "parquedosleiloes.com.br",
+  "conector": "generico",
+  "lotes": 10,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 17.8,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "raotaleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 12.2,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "pelesleiloeiro.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='pelesleiloeiro.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='pelesleiloeiro.com.br', port=443): Failed to resolve 'pelesleiloeiro.com.br' ([Errno -5] No address associated with hostname)\"))",
+  "avisos": [],
+  "duracao_s": 20.1,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "maisleilao.com.br",
+  "conector": "generico",
+  "lotes": 41,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 65.2,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "ricardocorrealeiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 9.1,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "saulojulioleiloeiro.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 6.7,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "sampaioleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 8.9,
+  "quando": "2026-12-25T13:39-03:00"
+ },
+ {
+  "dominio": "rvleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='rvleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='rvleiloes.com.br', port=443): Failed to resolve 'rvleiloes.com.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 18.9,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "peterlongoleiloes.com.br",
+  "conector": "generico",
+  "lotes": 28,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 45.2,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "portellaleiloes.com.br",
+  "conector": "generico",
+  "lotes": 26,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 43.1,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "silviabarrosleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='silviabarrosleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='silviabarrosleiloes.com.br', port=443): Failed to resolve 'silviabarrosleiloes.com.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 19.0,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "tadashileiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 8.2,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "sudesteleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 11.8,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "seuimovelbb.com.br",
+  "conector": "generico",
+  "lotes": 19,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 30.6,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "solidusleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 25.9,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "jrleiloes.com.br",
+  "conector": "generico",
+  "lotes": 21,
+  "erro": null,
+  "avisos": [
+   "lotes só aparecem com JavaScript; usando navegador"
+  ],
+  "duracao_s": 167.8,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "jeleiloes.com.br",
+  "conector": "generico",
+  "lotes": 63,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 180.5,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "vettaleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='vettaleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='vettaleiloes.com.br', port=443): Failed to resolve 'vettaleiloes.com.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 18.9,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "vitrinebradesco.com.br",
+  "conector": "spa_json",
+  "lotes": 0,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 10.4,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "vasconcelosleiloes.com.br",
+  "conector": "generico",
+  "lotes": 1,
+  "erro": null,
+  "avisos": [
+   "1 lotes lidos da API da página: /go/graphql, /go/presence/online-users/auth, /go/api/views"
+  ],
+  "duracao_s": 24.1,
+  "quando": "2026-12-25T13:40-03:00"
+ },
+ {
+  "dominio": "rochaleiloes.com.br",
+  "conector": "generico",
+  "lotes": 11,
+  "erro": null,
+  "avisos": [
+   "lotes só aparecem com JavaScript; usando navegador"
+  ],
+  "duracao_s": 78.1,
+  "quando": "2026-12-25T13:41-03:00"
+ },
+ {
+  "dominio": "tonialleiloes.com.br",
+  "conector": "generico",
+  "lotes": 8,
+  "erro": null,
+  "avisos": [
+   "navegador falhou em https://tonialleiloes.com.br/leilao/imovel-comercial-av-duque-de-caxias-686-pelotas-rs/planilha: Page.goto: Download is starting\nCall log:\n  - navigating to \"https://tonialleiloes.com.br/leilao/imovel-comercial-av-duque-de-caxias-686-pelotas-rs/planilha\", waiting until \"domcontentloaded\"\n"
+  ],
+  "duracao_s": 45.4,
+  "quando": "2026-12-25T13:41-03:00"
+ },
+ {
+  "dominio": "williamleiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectionError: HTTPSConnectionPool(host='williamleiloes.com.br', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='williamleiloes.com.br', port=443): Failed to resolve 'williamleiloes.com.br' ([Errno -2] Name or service not known)\"))",
+  "avisos": [],
+  "duracao_s": 18.9,
+  "quando": "2026-12-25T13:41-03:00"
+ },
+ {
+  "dominio": "travassosleiloes.com.br",
+  "conector": "generico",
+  "lotes": 5,
+  "erro": null,
+  "avisos": [
+   "página só em JavaScript; abrindo com navegador"
+  ],
+  "duracao_s": 52.7,
+  "quando": "2026-12-25T13:41-03:00"
+ },
+ {
+  "dominio": "leilaovip.com.br",
+  "conector": "generico",
+  "lotes": 52,
+  "erro": null,
+  "avisos": [
+   "lotes só aparecem com JavaScript; usando navegador"
+  ],
+  "duracao_s": 256.0,
+  "quando": "2026-12-25T13:42-03:00"
+ },
+ {
+  "dominio": "megaleiloesms.com.br",
+  "conector": "generico",
+  "lotes": 145,
+  "erro": null,
+  "avisos": [],
+  "duracao_s": 285.5,
+  "quando": "2026-12-25T13:43-03:00"
+ },
+ {
+  "dominio": "ubiallileiloes.com.br",
+  "conector": "generico",
+  "lotes": 0,
+  "erro": "ConnectTimeout: HTTPSConnectionPool(host='ubiallileiloes.com.br', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='ubiallileiloes.com.br', port=443) at 0x7f2fc6874a40>, 'Connection to ubiallileiloes.com.br timed out. (connect timeout=30)'))",
+  "avisos": [],
+  "duracao_s": 199.1,
+  "quando": "2026-12-25T13:43-03:00"
+ }
+]
