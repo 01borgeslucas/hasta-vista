@@ -7,10 +7,10 @@
 
 ## Situação
 
-- sem_lotes_agora: 339
-- bloqueada: 277
-- ativo: 194
-- erro: 135
+- sem_lotes_agora: 330
+- bloqueada: 281
+- ativo: 195
+- erro: 139
 - fora_do_ar: 40
 - descoberta: 39
 - nao_parece_leilao: 24
